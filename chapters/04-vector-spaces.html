@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vektorové prostory — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="04-vector-spaces">
+<main class="content">
+<h1>Vektorové prostory</h1>
+<p class="lead">Vektory nejsou jen šipky v rovině. Cokoli, co umíme sčítat a násobit čísly podle rozumných pravidel — $n$-tice, matice, polynomy, funkce — tvoří vektorový prostor. Všechny výsledky pak platí najednou pro všechny tyto objekty.</p>
+
+<h2 id="definice">Definice</h2>
+<div class="box def"><span class="label">Definice <span class="name">· vektorový prostor</span></span>
+<p>Vektorovým prostorem nad tělesem $\T$ rozumíme množinu $V$ se sčítáním vektorů $+ : V \times V \to V$ a násobením skalárem $\cdot : \T \times V \to V$, takovou, že pro všechna $\mathbf{x}, \mathbf{y}, \mathbf{z} \in V$ a $a, b \in \T$:</p>
+<ol>
+<li>$\mathbf{x} + \mathbf{y} = \mathbf{y} + \mathbf{x}$,</li>
+<li>$(\mathbf{x} + \mathbf{y}) + \mathbf{z} = \mathbf{x} + (\mathbf{y} + \mathbf{z})$,</li>
+<li>existuje nulový vektor $\mathbf{o} \in V$: $\mathbf{x} + \mathbf{o} = \mathbf{x}$,</li>
+<li>ke každému $\mathbf{x}$ existuje opačný vektor $-\mathbf{x}$: $\mathbf{x} + (-\mathbf{x}) = \mathbf{o}$,</li>
+<li>$a(b\mathbf{x}) = (ab)\mathbf{x}$,</li>
+<li>$1 \cdot \mathbf{x} = \mathbf{x}$,</li>
+<li>$a(\mathbf{x} + \mathbf{y}) = a\mathbf{x} + a\mathbf{y}$,</li>
+<li>$(a + b)\mathbf{x} = a\mathbf{x} + b\mathbf{x}$.</li>
+</ol>
+<p>Prvkům $V$ říkáme <strong>vektory</strong>, prvkům $\T$ <strong>skaláry</strong>.</p>
+</div>
+<div class="box ex"><span class="label">Příklady vektorových prostorů</span>
+<ul>
+<li>$\T^n$ — uspořádané $n$-tice se sčítáním a násobením po složkách (aritmetický vektorový prostor).</li>
+<li>$\T^{m,n}$ — matice daného typu.</li>
+<li>$\T[x]$ — všechny polynomy s koeficienty z $\T$; $\ \T_n[x]$ — polynomy stupně nejvýše $n$.</li>
+<li>$\R^{\R}$ — všechny funkce $\R \to \R$ se sčítáním $(f+g)(x) = f(x) + g(x)$.</li>
+<li>$\{\mathbf{o}\}$ — triviální (nulový) prostor.</li>
+<li>$\C$ je vektorový prostor nad $\R$ i nad $\C$ (to jsou dva různé prostory!).</li>
+</ul>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· základní vlastnosti</span></span>
+<p>Ve vektorovém prostoru platí: $0 \cdot \mathbf{x} = \mathbf{o}$, $\ a \cdot \mathbf{o} = \mathbf{o}$, $\ (-1)\mathbf{x} = -\mathbf{x}$ a $a\mathbf{x} = \mathbf{o} \Rightarrow a = 0$ nebo $\mathbf{x} = \mathbf{o}$.</p>
+</div>
+
+<h2 id="podprostory">Podprostory</h2>
+<div class="box def"><span class="label">Definice <span class="name">· podprostor</span></span>
+<p>Neprázdná podmnožina $W \subseteq V$ je <strong>podprostor</strong> prostoru $V$ (píšeme $W \subset\subset V$), pokud je uzavřená na obě operace:</p>
+<ul>
+<li>$\mathbf{x}, \mathbf{y} \in W \Rightarrow \mathbf{x} + \mathbf{y} \in W$,</li>
+<li>$\mathbf{x} \in W,\ a \in \T \Rightarrow a\mathbf{x} \in W$.</li>
+</ul>
+<p>Podprostor je pak sám vektorovým prostorem (se zděděnými operacemi).</p>
+</div>
+<div class="box note"><span class="label">Rychlý test</span>
+<p>Každý podprostor obsahuje $\mathbf{o}$ (vezměte $a = 0$). Pokud $\mathbf{o} \notin W$, nemůže $W$ být podprostor — to je nejrychlejší způsob, jak podprostor vyvrátit.</p>
+</div>
+<div class="box ex"><span class="label">Příklady</span>
+<ul>
+<li>$W = \{(x, y, z)^T \in \R^3 : x + 2y - z = 0\}$ je podprostor (rovina procházející počátkem). Obecně: <strong>množina řešení homogenní soustavy</strong> $A\mathbf{x} = \mathbf{o}$ je vždy podprostor $\T^n$.</li>
+<li>$\{(x, y)^T : x + y = 1\}$ <strong>není</strong> podprostor — neobsahuje $\mathbf{o}$. Množina řešení nehomogenní soustavy podprostorem není.</li>
+<li>$\{(x, y)^T : xy = 0\}$ (sjednocení os) <strong>není</strong> podprostor: $(1,0)^T + (0,1)^T = (1,1)^T$ v ní neleží.</li>
+<li>Symetrické matice tvoří podprostor $\T^{n,n}$; polynomy s $p(1) = 0$ tvoří podprostor $\T[x]$.</li>
+</ul>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>Průnik libovolného systému podprostorů je podprostor. <strong>Sjednocení</strong> dvou podprostorů obecně podprostorem není (je jím, jen když jeden obsahuje druhý).</p>
+</div>
+
+<h2 id="kombinace">Lineární kombinace a lineární obal</h2>
+<div class="box def"><span class="label">Definice <span class="name">· lineární kombinace</span></span>
+<p>Lineární kombinací vektorů $\mathbf{x}_1, \dots, \mathbf{x}_k$ rozumíme každý vektor tvaru
+$$a_1\mathbf{x}_1 + a_2\mathbf{x}_2 + \cdots + a_k\mathbf{x}_k, \qquad a_i \in \T.$$
+Je <strong>triviální</strong>, pokud $a_1 = \cdots = a_k = 0$ (výsledkem je $\mathbf{o}$).</p>
+</div>
+<div class="box def"><span class="label">Definice <span class="name">· lineární obal</span></span>
+<p>Lineární obal množiny $M \subseteq V$, značený $\langle M \rangle$ (také $\span M$), je množina všech (konečných) lineárních kombinací vektorů z $M$. Klademe $\langle \emptyset \rangle = \{\mathbf{o}\}$. Pokud $\langle M\rangle = W$, říkáme, že $M$ <strong>generuje</strong> $W$.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>$\langle M \rangle$ je podprostor $V$, a to <strong>nejmenší</strong> podprostor obsahující $M$ (rovná se průniku všech podprostorů obsahujících $M$).</p>
+</div>
+<div class="box ex"><span class="label">Příklad <span class="name">· leží vektor v lineárním obalu?</span></span>
+<p>Je $\mathbf{v} = (1, 4, 5)^T \in \langle (1,2,3)^T, (1,0,1)^T\rangle$ v $\R^3$? Hledáme $a, b$ s $a(1,2,3)^T + b(1,0,1)^T = (1,4,5)^T$ — to je soustava s maticí, jejíž <strong>sloupce</strong> jsou dané vektory:</p>
+$$\left(\begin{array}{cc|c}1&1&1\\2&0&4\\3&1&5\end{array}\right)\sim\left(\begin{array}{cc|c}1&1&1\\0&-2&2\\0&-2&2\end{array}\right)\sim\left(\begin{array}{cc|c}1&1&1\\0&-2&2\\0&0&0\end{array}\right)$$
+<p>Soustava je řešitelná: $b = -1$, $a = 2$. Tedy ano, $\mathbf{v} = 2(1,2,3)^T - (1,0,1)^T$.</p>
+</div>
+<div class="box note"><span class="label">Užitečná pozorování</span>
+<ul>
+<li>Přidáním vektoru, který už v obalu leží, se obal nezmění: $\mathbf{x} \in \langle M\rangle \Rightarrow \langle M \cup \{\mathbf{x}\}\rangle = \langle M \rangle$.</li>
+<li>Elementární řádkové úpravy nemění lineární obal řádků matice. Proto <strong>GEM zachovává řádkový prostor</strong>.</li>
+</ul>
+</div>
+
+<h2 id="soucet">Součet podprostorů</h2>
+<p>Pro podprostory $U, W$ je $U + W = \{\mathbf{u} + \mathbf{w} : \mathbf{u} \in U, \mathbf{w} \in W\} = \langle U \cup W\rangle$ nejmenší podprostor obsahující oba. Pokud navíc $U \cap W = \{\mathbf{o}\}$, mluvíme o <strong>direktním součtu</strong> $U \oplus W$ — každý vektor součtu pak má jednoznačný rozklad $\mathbf{u} + \mathbf{w}$.</p>
+
+<div class="quiz">
+<p class="q">Která množina je podprostorem $\R^3$?</p>
+<ol class="opts">
+<li>$\{(x,y,z)^T : x + y + z = 1\}$</li>
+<li>$\{(x,y,z)^T : x \geq 0\}$</li>
+<li data-ok>$\{(x,y,z)^T : x = 2y,\ z = 0\}$</li>
+<li>$\{(x,y,z)^T : x^2 = y^2\}$</li>
+</ol>
+<p class="explain">Třetí množina je množina řešení homogenní soustavy. První neobsahuje $\mathbf{o}$, druhá není uzavřená na násobení $-1$, čtvrtá není uzavřená na sčítání: $(1,1,0)^T + (1,-1,0)^T = (2,0,0)^T$.</p>
+</div>
+<div class="quiz">
+<p class="q">Čemu se rovná $\langle (1,0)^T, (0,1)^T, (3,5)^T \rangle$ v $\R^2$?</p>
+<ol class="opts">
+<li>přímce</li>
+<li data-ok>celému $\R^2$</li>
+<li>třem bodům</li>
+</ol>
+<p class="explain">Už $(1,0)^T$ a $(0,1)^T$ generují celé $\R^2$; třetí vektor nic nového nepřidá.</p>
+</div>
+<div class="quiz">
+<p class="q">Je množina řešení soustavy $A\mathbf{x} = \mathbf{b}$ s $\mathbf{b} \neq \mathbf{o}$ podprostorem $\T^n$?</p>
+<ol class="opts">
+<li>Ano, vždy</li>
+<li data-ok>Nikdy</li>
+<li>Jen když má soustava právě jedno řešení</li>
+</ol>
+<p class="explain">$\mathbf{o}$ není řešením, protože $A\mathbf{o} = \mathbf{o} \neq \mathbf{b}$.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Rozhodněte, zda je $W = \{p \in \R_2[x] : p(0) = p(1)\}$ podprostorem $\R_2[x]$.</p>
+<details><summary>Řešení</summary><p>Ano. Nulový polynom do $W$ patří. Jsou-li $p, q \in W$, pak $(p+q)(0) = p(0) + q(0) = p(1) + q(1) = (p+q)(1)$ a podobně $(ap)(0) = (ap)(1)$.</p></details>
+<p><strong>2.</strong> Leží $(2, 1, 1)^T$ v $\langle (1,1,0)^T, (0,1,1)^T \rangle$?</p>
+<details><summary>Řešení</summary>
+<p>$\left(\begin{array}{cc|c}1&0&2\\1&1&1\\0&1&1\end{array}\right)\sim\left(\begin{array}{cc|c}1&0&2\\0&1&-1\\0&1&1\end{array}\right)\sim\left(\begin{array}{cc|c}1&0&2\\0&1&-1\\0&0&2\end{array}\right)$ — řádek $(0\ 0\mid 2)$, soustava nemá řešení. <strong>Neleží.</strong></p>
+</details>
+<p><strong>3.</strong> Popište $\langle (1,2)^T \rangle$ v $\R^2$ a $\langle (1,2)^T \rangle$ v $\mathbb{Z}_3^2$.</p>
+<details><summary>Řešení</summary><p>V $\R^2$ je to přímka $\{t(1,2)^T : t\in\R\}$ procházející počátkem. V $\mathbb{Z}_3^2$ jde o tři vektory: $(0,0)^T, (1,2)^T, (2,1)^T$.</p></details>
+</main>
+</body>
+</html>

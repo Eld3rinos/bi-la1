@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lineární zobrazení — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="09-linear-maps">
+<main class="content">
+<h1>Lineární zobrazení</h1>
+<p class="lead">Lineární zobrazení jsou zobrazení mezi vektorovými prostory, která respektují sčítání a násobení skalárem. Každé takové zobrazení mezi konečněrozměrnými prostory je „násobení maticí“ — matice je jen jeho zápis ve zvolených bázích.</p>
+
+<h2 id="definice">Definice a příklady</h2>
+<div class="box def"><span class="label">Definice <span class="name">· lineární zobrazení</span></span>
+<p>Nechť $V, W$ jsou vektorové prostory nad stejným tělesem $\T$. Zobrazení $f : V \to W$ je <strong>lineární</strong>, pokud pro všechna $\mathbf{x}, \mathbf{y} \in V$ a $a \in \T$:</p>
+<ul>
+<li>$f(\mathbf{x} + \mathbf{y}) = f(\mathbf{x}) + f(\mathbf{y})$ (aditivita),</li>
+<li>$f(a\mathbf{x}) = a f(\mathbf{x})$ (homogenita).</li>
+</ul>
+<p>Ekvivalentně: $f(a\mathbf{x} + b\mathbf{y}) = af(\mathbf{x}) + bf(\mathbf{y})$ — lineární zobrazení zachovává lineární kombinace.</p>
+</div>
+<p>Z linearity hned plyne $f(\mathbf{o}) = \mathbf{o}$. To je rychlý test: zobrazení, které nezobrazí nulu na nulu, lineární není.</p>
+<div class="box ex"><span class="label">Příklady</span>
+<ul>
+<li>$f(\mathbf{x}) = A\mathbf{x}$ pro pevnou matici $A \in \T^{m,n}$ je lineární zobrazení $\T^n \to \T^m$.</li>
+<li>Derivace $D: \R[x] \to \R[x]$, $p \mapsto p'$ je lineární.</li>
+<li>Transpozice $\T^{m,n} \to \T^{n,m}$ je lineární.</li>
+<li>Rotace roviny kolem počátku, osová souměrnost, projekce na přímku procházející počátkem — lineární.</li>
+<li>Posunutí $f(\mathbf{x}) = \mathbf{x} + \mathbf{v}$, $\mathbf{v} \neq \mathbf{o}$ — <strong>není</strong> lineární ($f(\mathbf{o}) \neq \mathbf{o}$).</li>
+<li>$f(x) = x^2$ na $\R$ — <strong>není</strong> lineární.</li>
+<li>$\det : \R^{n,n} \to \R$ pro $n \geq 2$ — <strong>není</strong> lineární.</li>
+</ul>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· zobrazení je určeno obrazy báze</span></span>
+<p>Je-li $(\mathbf{b}_1,\dots,\mathbf{b}_n)$ báze $V$ a $\mathbf{w}_1,\dots,\mathbf{w}_n \in W$ libovolné vektory, existuje <strong>právě jedno</strong> lineární zobrazení $f : V\to W$ s $f(\mathbf{b}_i) = \mathbf{w}_i$.</p>
+</div>
+
+<h2 id="vizualizace">Vizualizace v rovině</h2>
+<p>Vyzkoušejte, co dělají různé matice s rovinou. Sloupce matice jsou obrazy vektorů $\mathbf{e}_1$ a $\mathbf{e}_2$.</p>
+<div class="tool-panel"><div class="viz-map" data-a="1" data-b="1" data-c="0" data-d="1"></div></div>
+
+<h2 id="jadro">Jádro a obraz</h2>
+<div class="box def"><span class="label">Definice <span class="name">· jádro a obraz</span></span>
+<p>Pro lineární $f : V \to W$:</p>
+$$\Ker f = \{\mathbf{x} \in V : f(\mathbf{x}) = \mathbf{o}\},\qquad \Im f = f(V) = \{f(\mathbf{x}) : \mathbf{x} \in V\}.$$
+<p>$\Ker f$ je podprostor $V$, $\Im f$ je podprostor $W$. Číslu $\dim \Im f$ se říká <strong>hodnost</strong> zobrazení.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· o dimenzi jádra a obrazu</span></span>
+<p>Pro lineární $f : V \to W$ s $\dim V &lt; \infty$ platí
+$$\dim \Ker f + \dim \Im f = \dim V.$$</p>
+</div>
+<p>Pro $f(\mathbf{x}) = A\mathbf{x}$ je $\Ker f = \Ker A$ a $\Im f$ je lineární obal sloupců $A$ (sloupcový prostor). Věta pak říká přesně $\dim\Ker A + \rank A = n$, což už známe z <a href="06-rank.html">kapitoly 6</a>.</p>
+<div class="box thm"><span class="label">Věta <span class="name">· prostota a izomorfismus</span></span>
+<ul>
+<li>$f$ je <strong>prosté</strong> $\iff \Ker f = \{\mathbf{o}\}$.</li>
+<li>$f$ je <strong>na</strong> $\iff \Im f = W$ $\iff \dim\Im f = \dim W$ (pro konečnou dimenzi).</li>
+<li>Prosté a na lineární zobrazení je <strong>izomorfismus</strong>. Jeho inverze je také lineární.</li>
+<li>Je-li $\dim V = \dim W &lt; \infty$, pak $f$ je prosté $\iff$ $f$ je na.</li>
+<li>Každý $n$-rozměrný prostor nad $\T$ je izomorfní s $\T^n$ (izomorfismem je $\mathbf{x} \mapsto (\mathbf{x})_B$).</li>
+</ul>
+</div>
+
+<h2 id="matice">Matice lineárního zobrazení</h2>
+<div class="box def"><span class="label">Definice <span class="name">· matice zobrazení vzhledem k bázím</span></span>
+<p>Nechť $B = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ je báze $V$ a $C$ báze $W$. Maticí zobrazení $f$ vzhledem k bázím $B$ a $C$ rozumíme matici
+$$[f]_{B,C} = \Big( (f(\mathbf{b}_1))_C \ \Big|\ (f(\mathbf{b}_2))_C \ \Big|\ \cdots \ \Big|\ (f(\mathbf{b}_n))_C \Big),$$
+jejíž $j$-tý sloupec tvoří souřadnice obrazu $j$-tého vektoru báze $B$ vzhledem k $C$.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>Pro každé $\mathbf{x} \in V$ platí $\ (f(\mathbf{x}))_C = [f]_{B,C}\,(\mathbf{x})_B$.</p>
+<p>Pro skládání: $[g \circ f]_{B,D} = [g]_{C,D}\,[f]_{B,C}$. <strong>Skládání zobrazení odpovídá násobení matic</strong> — proto je maticové násobení definováno právě takto a proto není komutativní.</p>
+</div>
+<div class="box ex"><span class="label">Příklad <span class="name">· derivace</span></span>
+<p>Matice derivace $D : \R_2[x] \to \R_2[x]$ vzhledem k bázi $B = (1, x, x^2)$: $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, tedy
+$$[D]_{B,B} = \begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}.$$
+Kontrola: $p = 3 + 5x - x^2$ má souřadnice $(3,5,-1)^T$ a $[D]_{B,B}(3,5,-1)^T = (5, -2, 0)^T$, tj. $p' = 5 - 2x$. ✓</p>
+</div>
+<div class="box ex"><span class="label">Příklad <span class="name">· rotace</span></span>
+<p>Rotace roviny o úhel $\varphi$ zobrazí $\mathbf{e}_1 \mapsto (\cos\varphi, \sin\varphi)^T$ a $\mathbf{e}_2 \mapsto (-\sin\varphi, \cos\varphi)^T$, takže ve standardní bázi
+$$R_\varphi = \begin{pmatrix}\cos\varphi & -\sin\varphi\\ \sin\varphi & \cos\varphi\end{pmatrix}.$$</p>
+</div>
+
+<h2 id="prechod">Matice přechodu</h2>
+<div class="box def"><span class="label">Definice <span class="name">· matice přechodu</span></span>
+<p>Pro dvě báze $B, C$ prostoru $V$ je <strong>matice přechodu</strong> od $B$ ke $C$ matice identického zobrazení $[\mathrm{id}]_{B,C}$: její sloupce jsou souřadnice vektorů báze $B$ vzhledem k $C$. Platí
+$$(\mathbf{x})_C = [\mathrm{id}]_{B,C}\,(\mathbf{x})_B,\qquad [\mathrm{id}]_{C,B} = [\mathrm{id}]_{B,C}^{-1}.$$</p>
+</div>
+<div class="box note"><span class="label">V $\T^n$ se standardní bází $E$</span>
+<p>Matice přechodu od $B$ k $E$ je jednoduše matice, jejíž sloupce jsou vektory báze $B$. Matici přechodu od $E$ k $B$ získáme inverzí. Obecně $[\mathrm{id}]_{B,C}$ spočteme GEM: $(C \mid B) \sim (I \mid [\mathrm{id}]_{B,C})$, kde $C$, $B$ zde značí matice s vektory bází ve sloupcích.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· změna báze</span></span>
+<p>Pro $f : V \to V$ a báze $B, C$ prostoru $V$:
+$$[f]_{C,C} = [\mathrm{id}]_{B,C}\;[f]_{B,B}\;[\mathrm{id}]_{C,B} = P^{-1}[f]_{B,B}\,P,\quad P = [\mathrm{id}]_{C,B}.$$
+Matice téhož zobrazení v různých bázích jsou tedy <strong>podobné</strong> (viz <a href="10-eigen.html">kapitola 10</a>).</p>
+</div>
+
+<div class="quiz">
+<p class="q">Které zobrazení $\R^2 \to \R^2$ je lineární?</p>
+<ol class="opts">
+<li>$f(x, y) = (x + 1, y)$</li>
+<li data-ok>$f(x, y) = (2x - y, 3y)$</li>
+<li>$f(x, y) = (xy, x)$</li>
+<li>$f(x, y) = (|x|, y)$</li>
+</ol>
+<p class="explain">Lineární zobrazení $\R^n \to \R^m$ má v každé složce lineární výraz bez absolutního členu: $f(\mathbf{x}) = \begin{pmatrix}2&-1\\0&3\end{pmatrix}\mathbf{x}$.</p>
+</div>
+<div class="quiz">
+<p class="q">Lineární zobrazení $f : \R^5 \to \R^3$ je na. Jaká je dimenze jeho jádra?</p>
+<ol class="opts">
+<li>0</li>
+<li>3</li>
+<li data-ok>2</li>
+<li>nelze určit</li>
+</ol>
+<p class="explain">$\dim\Ker f = \dim V - \dim\Im f = 5 - 3 = 2$.</p>
+</div>
+<div class="quiz">
+<p class="q">Může být lineární zobrazení $\R^3 \to \R^2$ prosté?</p>
+<ol class="opts">
+<li>Ano</li>
+<li data-ok>Ne</li>
+</ol>
+<p class="explain">$\dim\Ker f = 3 - \dim\Im f \geq 3 - 2 = 1$, jádro je netriviální.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Najděte matici (ve standardních bázích) lineárního zobrazení $f : \R^3 \to \R^2$, $f(x,y,z) = (x + 2z, \ y - z)$, a určete $\Ker f$ a $\dim\Im f$.</p>
+<details><summary>Řešení</summary><p>$A = \begin{pmatrix}1&0&2\\0&1&-1\end{pmatrix}$ (už v odstupňovaném tvaru), $\rank A = 2$, $\dim\Im f = 2$ (zobrazení je na). $\Ker f$: $z = t$, $x = -2t$, $y = t$, tedy $\Ker f = \langle(-2, 1, 1)^T\rangle$.</p></details>
+<p><strong>2.</strong> Najděte matici lineárního zobrazení $f : \R^2 \to \R^2$, pro které $f(1,1) = (3,1)$ a $f(1,-1) = (1,3)$, ve standardní bázi.</p>
+<details><summary>Řešení</summary>
+<p>$\mathbf{e}_1 = \tfrac12\big((1,1) + (1,-1)\big)$, takže $f(\mathbf{e}_1) = \tfrac12\big((3,1) + (1,3)\big) = (2, 2)$. $\mathbf{e}_2 = \tfrac12\big((1,1) - (1,-1)\big)$, $f(\mathbf{e}_2) = \tfrac12(2, -2) = (1,-1)$. Matice: $\begin{pmatrix}2&1\\2&-1\end{pmatrix}$.</p>
+</details>
+<p><strong>3.</strong> Určete matici přechodu od báze $B = \big((1,1)^T, (1,2)^T\big)$ ke standardní bázi $E$ a od $E$ k $B$. Jaké souřadnice má $(3,5)^T$ vzhledem k $B$?</p>
+<details><summary>Řešení</summary><p>$[\mathrm{id}]_{B,E} = \begin{pmatrix}1&1\\1&2\end{pmatrix}$, $[\mathrm{id}]_{E,B} = \begin{pmatrix}2&-1\\-1&1\end{pmatrix}$. $(\mathbf{x})_B = \begin{pmatrix}2&-1\\-1&1\end{pmatrix}\begin{pmatrix}3\\5\end{pmatrix} = \begin{pmatrix}1\\2\end{pmatrix}$. Kontrola: $1\cdot(1,1)^T + 2\cdot(1,2)^T = (3,5)^T$. ✓</p></details>
+</main>
+</body>
+</html>

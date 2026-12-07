@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tělesa — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="03-fields">
+<main class="content">
+<h1>Tělesa</h1>
+<p class="lead">GEM používá jen sčítání, odčítání, násobení a dělení nenulovým číslem. Funguje proto v každé struktuře, kde tyto operace „rozumně“ fungují — v tělese. Pro informatiky jsou nejdůležitější konečná tělesa $\mathbb{Z}_p$.</p>
+
+<h2 id="definice">Definice tělesa</h2>
+<div class="box def"><span class="label">Definice <span class="name">· těleso</span></span>
+<p>Tělesem rozumíme množinu $\T$ se dvěma binárními operacemi $+$ a $\cdot$, obsahující prvky $0 \neq 1$, takovou, že pro všechna $a, b, c \in \T$ platí:</p>
+<table class="simple">
+<tr><th></th><th>sčítání</th><th>násobení</th></tr>
+<tr><td>asociativita</td><td>$(a+b)+c = a+(b+c)$</td><td>$(ab)c = a(bc)$</td></tr>
+<tr><td>komutativita</td><td>$a + b = b + a$</td><td>$ab = ba$</td></tr>
+<tr><td>neutrální prvek</td><td>$a + 0 = a$</td><td>$a \cdot 1 = a$</td></tr>
+<tr><td>inverzní prvek</td><td>existuje $-a$: $a + (-a) = 0$</td><td>pro $a \neq 0$ existuje $a^{-1}$: $a\,a^{-1} = 1$</td></tr>
+<tr><td>distributivita</td><td colspan="2">$a(b + c) = ab + ac$</td></tr>
+</table>
+</div>
+<p>Odčítání a dělení definujeme jako $a - b = a + (-b)$ a $a / b = a\,b^{-1}$ pro $b \neq 0$.</p>
+<div class="box ex"><span class="label">Příklady</span>
+<ul>
+<li>$\Q$, $\R$, $\C$ jsou tělesa.</li>
+<li>$\Z$ <strong>není</strong> těleso: $2$ nemá v $\Z$ multiplikativní inverzi.</li>
+<li>$\N$ není těleso: nemá ani opačné prvky.</li>
+<li>$\mathbb{Z}_2 = \{0, 1\}$ s operacemi modulo 2 je těleso ($1 + 1 = 0$). Odpovídá logickým operacím XOR a AND.</li>
+</ul>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· základní důsledky axiomů</span></span>
+<p>V každém tělese platí: $a \cdot 0 = 0$; $\ (-1)\,a = -a$; a hlavně
+$$ab = 0 \implies a = 0 \ \text{ nebo } \ b = 0 \qquad\text{(těleso nemá dělitele nuly).}$$</p>
+</div>
+<details><summary>Důkaz</summary>
+<p>$a\cdot 0 = a(0 + 0) = a\cdot0 + a\cdot 0$, odečtením $a\cdot 0$ dostaneme $0 = a \cdot 0$. Je-li $ab = 0$ a $a \neq 0$, pak $b = a^{-1}(ab) = a^{-1}\cdot 0 = 0$.</p>
+</details>
+
+<h2 id="zp">Tělesa $\mathbb{Z}_p$</h2>
+<p>Na množině $\mathbb{Z}_n = \{0, 1, \dots, n-1\}$ definujeme sčítání a násobení <strong>modulo $n$</strong> (výsledek je zbytek po dělení $n$). Například v $\mathbb{Z}_7$: $5 + 4 = 2$, $\ 3 \cdot 5 = 1$, $\ -3 = 4$.</p>
+<div class="box thm"><span class="label">Věta</span>
+<p>$\mathbb{Z}_n$ je těleso <strong>právě tehdy, když $n$ je prvočíslo</strong>.</p>
+</div>
+<details><summary>Proč</summary>
+<p>Je-li $n = ab$ složené s $1 &lt; a, b &lt; n$, pak $a \cdot b = 0$ v $\mathbb{Z}_n$, ale $a, b \neq 0$ — dělitelé nuly, a to v tělese nelze. Je-li $n = p$ prvočíslo a $a \neq 0$, pak $\gcd(a, p) = 1$, a podle Bézoutovy rovnosti existují celá $u, v$ s $ua + vp = 1$; modulo $p$ je tedy $ua = 1$, tj. $a^{-1} = u \bmod p$. Ostatní axiomy se dědí z celých čísel.</p>
+</details>
+
+<div class="box note"><span class="label">Charakteristika</span>
+<p>Nejmenší $k \geq 1$ takové, že $\underbrace{1 + 1 + \cdots + 1}_{k} = 0$, se nazývá <strong>charakteristika</strong> tělesa; když takové $k$ neexistuje (např. $\Q, \R, \C$), je charakteristika $0$. Těleso $\mathbb{Z}_p$ má charakteristiku $p$. Pozor: nad $\mathbb{Z}_2$ platí $a + a = 0$, tedy $a = -a$.</p>
+</div>
+
+<h2 id="inverze">Výpočet inverze v $\mathbb{Z}_p$</h2>
+<p>Pro malé $p$ stačí zkoušet. Pro větší použijeme <strong>rozšířený Eukleidův algoritmus</strong>.</p>
+<div class="box ex"><span class="label">Příklad <span class="name">· $17^{-1}$ v $\mathbb{Z}_{43}$</span></span>
+<p>Eukleidův algoritmus:
+$$43 = 2\cdot 17 + 9,\qquad 17 = 1\cdot 9 + 8,\qquad 9 = 1 \cdot 8 + 1.$$
+Zpětně: $1 = 9 - 8 = 9 - (17 - 9) = 2\cdot 9 - 17 = 2(43 - 2\cdot 17) - 17 = 2\cdot 43 - 5 \cdot 17$.</p>
+<p>Modulo 43: $-5\cdot 17 \equiv 1$, takže $17^{-1} = -5 = 38$. Kontrola: $17 \cdot 38 = 646 = 15 \cdot 43 + 1$. ✓</p>
+</div>
+<p>Inverze si můžete prohlédnout v <a href="../tools.html#zp">tabulce násobení v ℤₙ</a>.</p>
+
+<h2 id="gem-zp">GEM nad $\mathbb{Z}_p$</h2>
+<p>Všechno, co jsme dělali v kapitole 1, funguje beze změny — jen počítáme modulo $p$ a místo dělení násobíme inverzí.</p>
+<div class="box ex"><span class="label">Příklad <span class="name">· soustava nad $\mathbb{Z}_5$</span></span>
+$$\left(\begin{array}{ccc|c}1&2&3&1\\2&0&1&4\\3&1&1&0\end{array}\right)
+\xrightarrow[R_3 \to R_3 - 3R_1]{R_2 \to R_2 - 2R_1}
+\left(\begin{array}{ccc|c}1&2&3&1\\0&1&0&2\\0&0&2&2\end{array}\right)$$
+<p>(Např. $0 - 2\cdot 2 = -4 = 1$, $\ 1 - 2\cdot 3 = -5 = 0$, $\ 1 - 3 \cdot 2 = -5 = 0$, $\ 1 - 3\cdot 3 = -8 = 2$, $\ 0 - 3\cdot1 = -3 = 2$ v $\mathbb{Z}_5$.)</p>
+<p>Zpětný chod: $2x_3 = 2 \Rightarrow x_3 = 2\cdot 2^{-1} = 2 \cdot 3 = 1$. Dále $x_2 = 2$ a $x_1 = 1 - 2\cdot 2 - 3 \cdot 1 = -6 = 4$. Řešení $(4, 2, 1)^T$.</p>
+<p>Kontrola 3. rovnice: $3\cdot 4 + 2 + 1 = 15 = 0$. ✓</p>
+<p><a class="try" href="../tools.html?op=solve&A=1 2 3 | 1;2 0 1 | 4;3 1 1 | 0&field=zp&p=5">Vyzkoušet v kalkulačce</a></p>
+</div>
+<div class="box note"><span class="label">Konečný počet řešení</span>
+<p>Nad $\mathbb{Z}_p$ neexistuje „nekonečně mnoho řešení“: má-li soustava řešení a $k$ volných proměnných, má jich přesně $p^k$.</p>
+</div>
+
+<div class="quiz">
+<p class="q">Které z následujících je těleso?</p>
+<ol class="opts">
+<li>$\mathbb{Z}_6$</li>
+<li>$\Z$</li>
+<li data-ok>$\mathbb{Z}_{11}$</li>
+<li>$\mathbb{Z}_{9}$</li>
+</ol>
+<p class="explain">$\mathbb{Z}_n$ je těleso jen pro prvočíselné $n$. V $\mathbb{Z}_9$ je $3 \cdot 3 = 0$, v $\mathbb{Z}_6$ je $2\cdot 3 = 0$.</p>
+</div>
+<div class="quiz">
+<p class="q">Čemu se rovná $3^{-1}$ v $\mathbb{Z}_7$?</p>
+<ol class="opts">
+<li>$2$</li>
+<li data-ok>$5$</li>
+<li>$4$</li>
+<li>$1/3$ — v $\mathbb{Z}_7$ neexistuje</li>
+</ol>
+<p class="explain">$3 \cdot 5 = 15 = 2\cdot 7 + 1$.</p>
+</div>
+<div class="quiz">
+<p class="q">Kolik řešení má nad $\mathbb{Z}_3$ řešitelná soustava se 4 neznámými, jejíž matice má po GEM 2 pivoty?</p>
+<ol class="opts">
+<li>nekonečně mnoho</li>
+<li>6</li>
+<li data-ok>9</li>
+<li>2</li>
+</ol>
+<p class="explain">Volné proměnné jsou $4 - 2 = 2$ a každá nabývá 3 hodnot: $3^2 = 9$.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Spočtěte $7^{-1}$ v $\mathbb{Z}_{31}$.</p>
+<details><summary>Řešení</summary>
+<p>$31 = 4\cdot 7 + 3$, $\ 7 = 2\cdot 3 + 1$. Zpětně: $1 = 7 - 2\cdot 3 = 7 - 2(31 - 4\cdot 7) = 9\cdot 7 - 2\cdot 31$. Tedy $7^{-1} = 9$ (kontrola $63 = 2\cdot31 + 1$).</p>
+</details>
+<p><strong>2.</strong> Vyřešte nad $\mathbb{Z}_3$: $\ x + y + z = 1,\ \ x + 2y = 0,\ \ 2x + z = 2$.</p>
+<details><summary>Řešení</summary>
+<p>$\left(\begin{array}{ccc|c}1&1&1&1\\1&2&0&0\\2&0&1&2\end{array}\right)\sim\left(\begin{array}{ccc|c}1&1&1&1\\0&1&2&2\\0&1&2&0\end{array}\right)\sim\left(\begin{array}{ccc|c}1&1&1&1\\0&1&2&2\\0&0&0&1\end{array}\right)$.</p>
+<p>(Úpravy $R_2 \to R_2 - R_1$, $R_3 \to R_3 - 2R_1$, pak $R_3 \to R_3 - R_2$; v $\mathbb{Z}_3$ je např. $-1 = 2$ a $-2 = 1$.) Poslední řádek je $0 = 1$ — <strong>soustava nemá řešení</strong>.</p>
+</details>
+<p><strong>3.</strong> Dokažte, že v libovolném tělese je inverzní prvek $a^{-1}$ určen jednoznačně.</p>
+<details><summary>Řešení</summary><p>Jsou-li $b, c$ inverze k $a$, pak $b = b\cdot 1 = b(ac) = (ba)c = 1 \cdot c = c$.</p></details>
+</main>
+</body>
+</html>

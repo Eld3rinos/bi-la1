@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soustavy lineárních rovnic — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+</head>
+<body data-root="../" data-chapter="01-systems">
+<main class="content">
+<h1>Soustavy lineárních rovnic</h1>
+<p class="lead">Řešení soustav lineárních rovnic je hlavní motivací celé lineární algebry. Naučíme se univerzální algoritmus — Gaussovu eliminační metodu (GEM) — a popíšeme, jak může vypadat množina všech řešení.</p>
+
+<h2 id="soustava">Soustava a její matice</h2>
+<div class="box def"><span class="label">Definice <span class="name">· soustava lineárních rovnic</span></span>
+<p>Soustavou $m$ lineárních rovnic o $n$ neznámých $x_1,\dots,x_n$ nad tělesem $\T$ (zatím si představte $\R$ nebo $\Q$) rozumíme
+$$\begin{aligned}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n &= b_1\\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n &= b_2\\
+&\ \,\vdots\\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= b_m
+\end{aligned}$$
+kde $a_{ij}, b_i \in \T$. <strong>Řešením</strong> je každá $n$-tice $(x_1,\dots,x_n) \in \T^n$, která splňuje všechny rovnice současně. Soustava je <strong>homogenní</strong>, pokud $b_1 = \cdots = b_m = 0$.</p>
+</div>
+<p>Neznámé při počítání jen překážejí — podstatné jsou koeficienty. Zapisujeme je do <strong>matice soustavy</strong> $A$ a <strong>rozšířené matice soustavy</strong> $(A\,|\,\mathbf{b})$:</p>
+$$A = \begin{pmatrix} a_{11} & \cdots & a_{1n}\\ \vdots & \ddots & \vdots \\ a_{m1} & \cdots & a_{mn}\end{pmatrix},\qquad
+(A\,|\,\mathbf{b}) = \left(\begin{array}{ccc|c} a_{11} & \cdots & a_{1n} & b_1\\ \vdots & \ddots & \vdots & \vdots \\ a_{m1} & \cdots & a_{mn} & b_m\end{array}\right).$$
+<p>Soustavu pak stručně zapíšeme jako $A\mathbf{x} = \mathbf{b}$ (maticové násobení zavedeme v <a href="02-matrices.html">kapitole 2</a>).</p>
+
+<h2 id="upravy">Elementární řádkové úpravy</h2>
+<div class="box def"><span class="label">Definice <span class="name">· elementární řádkové úpravy</span></span>
+<ol>
+<li>prohození dvou řádků: $R_i \leftrightarrow R_j$,</li>
+<li>vynásobení řádku <strong>nenulovým</strong> číslem: $R_i \to c\,R_i$, $c \neq 0$,</li>
+<li>přičtení $c$-násobku jiného řádku: $R_i \to R_i + c\,R_j$, $i \neq j$.</li>
+</ol>
+<p>Matice $A$ a $B$ jsou <strong>řádkově ekvivalentní</strong>, $A \sim B$, pokud lze jednu z druhé získat konečnou posloupností elementárních řádkových úprav.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>Pokud $(A\,|\,\mathbf{b}) \sim (A'\,|\,\mathbf{b}')$, mají soustavy $A\mathbf{x}=\mathbf{b}$ a $A'\mathbf{x}=\mathbf{b}'$ <strong>stejnou množinu řešení</strong>.</p>
+</div>
+<p><em>Proč?</em> Každá úprava je vratná (inverzní úpravou je opět elementární úprava: zpětné prohození, násobení $1/c$, přičtení $-c$-násobku) a každé řešení původní soustavy zřejmě splňuje i upravenou soustavu. Proto se řešení neztrácejí ani nepřibývají.</p>
+<div class="box warn"><span class="label">Pozor</span>
+<p>Násobit řádek nulou <strong>nesmíme</strong> — taková úprava není vratná a ztratili bychom informaci. Stejně tak nelze přičítat násobek řádku <em>k sobě samému</em> ve tvaru $R_i \to R_i - R_i$.</p>
+</div>
+
+<h2 id="odstupnovany">Odstupňovaný tvar</h2>
+<div class="box def"><span class="label">Definice <span class="name">· odstupňovaný tvar (row echelon form)</span></span>
+<p>Matice je v <strong>odstupňovaném tvaru</strong>, pokud</p>
+<ul>
+<li>všechny nulové řádky jsou až pod nenulovými,</li>
+<li>první nenulový prvek (tzv. <strong>pivot</strong>, vedoucí prvek) každého nenulového řádku leží <strong>ostře vpravo</strong> od pivotu řádku nad ním.</li>
+</ul>
+<p>Je v <strong>redukovaném odstupňovaném tvaru</strong>, pokud navíc každý pivot je roven $1$ a nad ním (i pod ním) jsou v jeho sloupci samé nuly.</p>
+</div>
+$$\underbrace{\begin{pmatrix} \boxed{2} & 1 & 0 & 3\\ 0 & 0 & \boxed{-1} & 4\\ 0 & 0 & 0 & \boxed{5}\\ 0&0&0&0\end{pmatrix}}_{\text{odstupňovaný}}\qquad
+\underbrace{\begin{pmatrix} \boxed{1} & 2 & 0 & 0\\ 0 & 0 & \boxed{1} & 0\\ 0 & 0 & 0 & \boxed{1}\end{pmatrix}}_{\text{redukovaný odstupňovaný}}$$
+
+<h2 id="gem">Gaussova eliminační metoda</h2>
+<div class="box def"><span class="label">Algoritmus <span class="name">· GEM, přímý chod</span></span>
+<ol>
+<li>Najdi první sloupec (zleva), který obsahuje nenulový prvek v dosud nezpracovaných řádcích.</li>
+<li>Prohozením řádků dostaň nenulový prvek (pivot) do prvního nezpracovaného řádku.</li>
+<li>Přičtením vhodných násobků pivotního řádku vynuluj všechny prvky <em>pod</em> pivotem.</li>
+<li>Pivotní řádek označ jako zpracovaný a opakuj pro zbytek matice.</li>
+</ol>
+<p>Výsledkem je odstupňovaný tvar. <strong>Zpětný chod</strong>: řešení dopočítáme odspodu dosazováním, nebo pokračujeme úpravami až do redukovaného tvaru (Gaussova–Jordanova eliminace).</p>
+</div>
+
+<div class="box ex"><span class="label">Příklad <span class="name">· právě jedno řešení</span></span>
+<p>Řešme soustavu nad $\R$:
+$$\begin{aligned} 2x_1 + x_2 - x_3 &= 8\\ -3x_1 - x_2 + 2x_3 &= -11\\ -2x_1 + x_2 + 2x_3 &= -3\end{aligned}$$</p>
+<p>Abychom se vyhnuli zlomkům, nejdříve přenásobíme a pak eliminujeme:</p>
+$$\left(\begin{array}{ccc|c} 2&1&-1&8\\ -3&-1&2&-11\\ -2&1&2&-3\end{array}\right)
+\xrightarrow[R_3 \to R_3+R_1]{R_2 \to 2R_2 + 3R_1}
+\left(\begin{array}{ccc|c} 2&1&-1&8\\ 0&1&1&2\\ 0&2&1&5\end{array}\right)
+\xrightarrow{R_3 \to R_3 - 2R_2}
+\left(\begin{array}{ccc|c} 2&1&-1&8\\ 0&1&1&2\\ 0&0&-1&1\end{array}\right)$$
+<p class="muted" style="font-size:.9rem">(Úprava $R_2 \to 2R_2 + 3R_1$ je složením dvou elementárních úprav: $R_2 \to 2R_2$ a $R_2 \to R_2 + 3R_1$.)</p>
+<p>Zpětný chod: ze třetí rovnice $-x_3 = 1$, tedy $x_3 = -1$. Z druhé $x_2 = 2 - x_3 = 3$. Z první $2x_1 = 8 - x_2 + x_3 = 4$, tedy $x_1 = 2$. Řešením je $\mathbf{x} = (2, 3, -1)^T$.</p>
+<p><a class="try" href="../tools.html?op=solve&A=2 1 -1 | 8;-3 -1 2 | -11;-2 1 2 | -3">Vyzkoušet v kalkulačce</a></p>
+</div>
+
+<h2 id="reseni">Typy množin řešení</h2>
+<p>Z odstupňovaného tvaru rozšířené matice hned vidíme, jak řešení vypadá:</p>
+<table class="simple">
+<tr><th>Situace v odstupňovaném tvaru</th><th>Množina řešení</th></tr>
+<tr><td>Objeví se řádek $(0\ 0\ \cdots\ 0 \mid c)$ s $c \neq 0$ (rovnice $0 = c$)</td><td><strong>žádné řešení</strong></td></tr>
+<tr><td>Jinak, a každý sloupec matice $A$ obsahuje pivot</td><td><strong>právě jedno řešení</strong></td></tr>
+<tr><td>Jinak, a některý sloupec $A$ pivot neobsahuje</td><td><strong>nekonečně mnoho řešení</strong> (nad nekonečným tělesem)</td></tr>
+</table>
+<p>Neznámé odpovídající sloupcům <strong>bez pivotu</strong> jsou <strong>volné proměnné</strong> (parametry), za které lze dosadit cokoli. Neznámé ve sloupcích s pivotem (<strong>vázané</strong>) se z nich dopočítají.</p>
+
+<div class="box ex"><span class="label">Příklad <span class="name">· nekonečně mnoho řešení</span></span>
+$$\left(\begin{array}{cccc|c} 1&2&-1&3&1\\ 2&4&1&0&5\\ 3&6&0&3&6\end{array}\right)
+\sim \left(\begin{array}{cccc|c} 1&2&-1&3&1\\ 0&0&3&-6&3\\ 0&0&3&-6&3\end{array}\right)
+\sim \left(\begin{array}{cccc|c} 1&2&-1&3&1\\ 0&0&3&-6&3\\ 0&0&0&0&0\end{array}\right)$$
+<p>Pivoty jsou ve sloupcích 1 a 3, volné proměnné jsou $x_2 = s$, $x_4 = t$. Z druhého řádku $3x_3 - 6t = 3$, tj. $x_3 = 1 + 2t$. Z prvního $x_1 = 1 - 2s + x_3 - 3t = 2 - 2s - t$. Tedy</p>
+$$\mathbf{x} = \begin{pmatrix}2\\0\\1\\0\end{pmatrix} + s\begin{pmatrix}-2\\1\\0\\0\end{pmatrix} + t\begin{pmatrix}-1\\0\\2\\1\end{pmatrix},\qquad s,t \in \R.$$
+<p>Tomuto zápisu říkáme <strong>parametrický tvar</strong> řešení. První vektor je <em>partikulární řešení</em>, další dva generují řešení homogenní soustavy $A\mathbf{x} = \mathbf{o}$ — k této struktuře se vrátíme v <a href="06-rank.html">kapitole 6</a>.</p>
+<p><a class="try" href="../tools.html?op=solve&A=1 2 -1 3 | 1;2 4 1 0 | 5;3 6 0 3 | 6">Vyzkoušet v kalkulačce</a></p>
+</div>
+
+<div class="box note"><span class="label">Homogenní soustavy</span>
+<p>Homogenní soustava $A\mathbf{x} = \mathbf{o}$ má vždy alespoň <strong>triviální řešení</strong> $\mathbf{x} = \mathbf{o}$. Má-li více neznámých než rovnic ($n &gt; m$), pak pivotů je nejvýše $m &lt; n$, existuje volná proměnná, a soustava má tedy i <strong>netriviální</strong> řešení.</p>
+</div>
+
+<div class="quiz">
+<p class="q">Rozšířená matice soustavy má po GEM tvar $\left(\begin{array}{ccc|c} 1&2&0&3\\ 0&0&1&-1\\ 0&0&0&0\end{array}\right)$. Kolik řešení má soustava nad $\R$?</p>
+<ol class="opts">
+<li>Žádné</li>
+<li>Právě jedno</li>
+<li data-ok>Nekonečně mnoho</li>
+</ol>
+<p class="explain">Nulový řádek nevadí (rovnice $0=0$). Žádný řádek tvaru $(0\,0\,0\mid c)$, $c\neq 0$, se neobjevil, a sloupec 2 neobsahuje pivot, takže $x_2$ je volná proměnná.</p>
+</div>
+
+<div class="quiz">
+<p class="q">Která z úprav <strong>není</strong> elementární řádková úprava?</p>
+<ol class="opts">
+<li>$R_2 \to R_2 - 5R_1$</li>
+<li data-ok>$R_3 \to 0 \cdot R_3$</li>
+<li>$R_1 \leftrightarrow R_3$</li>
+<li>$R_2 \to -\tfrac{1}{2} R_2$</li>
+</ol>
+<p class="explain">Násobit lze jen nenulovým číslem — jinak by úprava nebyla vratná a mohla by změnit množinu řešení.</p>
+</div>
+
+<div class="quiz">
+<p class="q">Homogenní soustava 3 rovnic o 5 neznámých…</p>
+<ol class="opts">
+<li>nemusí mít žádné řešení.</li>
+<li>má vždy právě jedno řešení.</li>
+<li data-ok>má vždy netriviální řešení.</li>
+</ol>
+<p class="explain">Pivotů je nejvýše 3, neznámých 5, takže jsou alespoň 2 volné proměnné. Homogenní soustava je navíc vždy řešitelná (triviální řešení).</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Vyřešte nad $\R$: $\ x_1 + x_2 + x_3 = 6,\ \ x_1 + 2x_2 + 3x_3 = 14,\ \ 2x_1 + x_2 + 2x_3 = 10$.</p>
+<details><summary>Řešení</summary>
+$$\left(\begin{array}{ccc|c} 1&1&1&6\\1&2&3&14\\2&1&2&10\end{array}\right)\sim\left(\begin{array}{ccc|c} 1&1&1&6\\0&1&2&8\\0&-1&0&-2\end{array}\right)\sim\left(\begin{array}{ccc|c} 1&1&1&6\\0&1&2&8\\0&0&2&6\end{array}\right)$$
+<p>$x_3 = 3$, $x_2 = 8 - 6 = 2$, $x_1 = 6 - 2 - 3 = 1$. Řešení $(1, 2, 3)^T$.</p>
+</details>
+<p><strong>2.</strong> Pro která $a \in \R$ má soustava $\ x + y = 1,\ \ 2x + a y = 3\ $ právě jedno řešení, žádné řešení, nekonečně mnoho řešení?</p>
+<details><summary>Řešení</summary>
+<p>$\left(\begin{array}{cc|c}1&1&1\\2&a&3\end{array}\right) \sim \left(\begin{array}{cc|c}1&1&1\\0&a-2&1\end{array}\right)$. Pro $a \neq 2$ je ve druhém sloupci pivot a řešení je právě jedno. Pro $a = 2$ dostaneme řádek $(0\ 0 \mid 1)$ — žádné řešení. Nekonečně mnoho řešení nenastane pro žádné $a$.</p>
+</details>
+<p><strong>3.</strong> Najděte všechna řešení homogenní soustavy $\ x_1 - x_2 + 2x_3 = 0,\ \ 2x_1 - 2x_2 + 5x_3 = 0$.</p>
+<details><summary>Řešení</summary>
+<p>$\begin{pmatrix}1&-1&2\\2&-2&5\end{pmatrix}\sim\begin{pmatrix}1&-1&2\\0&0&1\end{pmatrix}$. Tedy $x_3 = 0$, $x_2 = t$ volná, $x_1 = t$. Řešení: $t\,(1,1,0)^T$, $t \in \R$.</p>
+</details>
+</main>
+</body>
+</html>

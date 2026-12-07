@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nástroje — Lineární algebra 1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="js/common.js"></script>
+<script defer src="js/matrix.js"></script>
+<script defer src="js/tools.js"></script>
+<script defer src="js/viz.js"></script>
+</head>
+<body data-root="" data-page="tools">
+<main class="content">
+  <h1>Nástroje</h1>
+  <p class="lead">Kalkulačka počítá přesně — se zlomky nad $\mathbb{Q}$ nebo modulo prvočíslo nad $\mathbb{Z}_p$ — a vypíše každou řádkovou úpravu. Hodí se ke kontrole ručních výpočtů.</p>
+
+  <h2 id="kalkulacka">Maticová kalkulačka</h2>
+  <div class="tool-panel" id="calc">
+    <div class="tool-controls">
+      <label class="field">Operace <select id="op"></select></label>
+      <label class="field">Těleso
+        <select id="field"><option value="q">ℚ (racionální čísla)</option><option value="zp">ℤₚ (modulo prvočíslo)</option></select>
+      </label>
+      <label class="field">p <input type="number" id="prime" value="5" min="2" style="width:6em"></label>
+      <label class="field" style="flex-direction:row;align-items:center;gap:.4rem"><input type="checkbox" id="show-steps" checked> zobrazit postup</label>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="matrix-inputs">
+      <label class="field">Matice A
+        <textarea id="matA" spellcheck="false">2 1 -1 | 8
+-3 -1 2 | -11
+-2 1 2 | -3</textarea>
+      </label>
+      <label class="field" id="matB-wrap">Matice B
+        <textarea id="matB" spellcheck="false">1 0
+0 1
+1 1</textarea>
+      </label>
+    </div>
+    <p class="hint">Jeden řádek matice na řádek textu, prvky oddělené mezerou. Zlomky pište jako <code>3/4</code>, desetinná čísla s tečkou (<code>0.5</code>). Znak <code>|</code> odděluje pravou stranu. <span id="op-hint"></span></p>
+    <button class="btn" id="compute">Spočítat</button> <span class="hint">nebo Ctrl + Enter</span>
+    <div class="output" id="output"></div>
+  </div>
+
+  <h2 id="vizualizace">Lineární zobrazení v rovině</h2>
+  <p>Matice $A \in \mathbb{R}^{2,2}$ určuje zobrazení $\mathbf{x} \mapsto A\mathbf{x}$. Modrá mřížka je obraz čtvercové sítě, vybarvený rovnoběžník je obraz jednotkového čtverce — jeho obsah je $|\det A|$.</p>
+  <div class="tool-panel"><div class="viz-map" data-a="2" data-b="1" data-c="1" data-d="2"></div></div>
+
+  <h2 id="zp">Násobení v $\mathbb{Z}_n$</h2>
+  <p>Tabulka násobení modulo $n$. Zeleně jsou zvýrazněny dvojice, jejichž součin je $1$ — tedy navzájem inverzní prvky.</p>
+  <div class="tool-panel">
+    <div class="tool-controls">
+      <label class="field">n <input type="number" id="zp-p" value="7" min="2" max="31" style="width:6em"></label>
+      <button class="btn" id="zp-go">Zobrazit</button>
+    </div>
+    <div id="zp-out" style="overflow-x:auto"></div>
+  </div>
+</main>
+</body>
+</html>

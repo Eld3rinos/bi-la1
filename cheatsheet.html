@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tahák — Lineární algebra 1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="js/common.js"></script>
+</head>
+<body data-root="" data-page="cheatsheet">
+<main class="content">
+<h1>Tahák</h1>
+<p class="lead">Nejdůležitější definice, věty a vzorce na jednom místě. Stránku lze vytisknout (Ctrl + P).</p>
+
+<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))">
+
+<div class="box def"><span class="label">GEM a soustavy</span>
+<ul>
+<li>Úpravy: $R_i \leftrightarrow R_j$, $\ R_i \to cR_i\ (c\neq0)$, $\ R_i \to R_i + cR_j$ — nemění množinu řešení.</li>
+<li>Řádek $(0\cdots0\mid c)$, $c\neq0$ ⇒ žádné řešení.</li>
+<li>Pivot v každém sloupci $A$ ⇒ právě jedno řešení.</li>
+<li>Volné proměnné = sloupce bez pivotu; nad $\mathbb{Z}_p$ je řešení $p^{\#\text{volných}}$.</li>
+<li>Homogenní soustava s $n &gt; m$ má netriviální řešení.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Matice</span>
+<ul>
+<li>$(AB)_{ij} = \sum_k a_{ik}b_{kj}$; $\ (m\times n)(n\times p) = m\times p$.</li>
+<li>$AB \neq BA$ obecně; $AB = \Theta \not\Rightarrow A = \Theta \lor B = \Theta$.</li>
+<li>$(AB)^T = B^TA^T$, $\ (AB)^{-1} = B^{-1}A^{-1}$.</li>
+<li>$A\mathbf{x}$ = lineární kombinace sloupců $A$.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Tělesa</span>
+<ul>
+<li>$\mathbb{Z}_n$ je těleso $\iff n$ je prvočíslo.</li>
+<li>Inverze v $\mathbb{Z}_p$: rozšířený Eukleidův algoritmus, $ua + vp = 1 \Rightarrow a^{-1} = u \bmod p$.</li>
+<li>Těleso nemá dělitele nuly: $ab = 0 \Rightarrow a = 0 \lor b = 0$.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Podprostory</span>
+<ul>
+<li>$W$ je podprostor ⇔ $W\neq\emptyset$ a je uzavřený na $+$ a násobení skalárem.</li>
+<li>$\mathbf{o} \notin W$ ⇒ $W$ není podprostor.</li>
+<li>$\Ker A$ je podprostor; řešení $A\mathbf{x} = \mathbf{b} \neq \mathbf{o}$ ne.</li>
+<li>$\langle M\rangle$ = všechny lineární kombinace = nejmenší podprostor obsahující $M$.</li>
+<li>Průnik podprostorů je podprostor, sjednocení obecně ne.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Nezávislost, báze, dimenze</span>
+<ul>
+<li>LN: $\sum a_i\mathbf{x}_i = \mathbf{o} \Rightarrow$ všechna $a_i = 0$.</li>
+<li>Test v $\T^n$: vektory do sloupců, LN ⇔ $\rank = $ počet vektorů.</li>
+<li>Báze = LN + generuje; souřadnice jsou jednoznačné.</li>
+<li>V $\dim V = n$: $n$ vektorů je báze ⇔ LN ⇔ generují.</li>
+<li>$\dim(U+W) + \dim(U\cap W) = \dim U + \dim W$.</li>
+<li>$\dim\T^n = n$, $\ \dim\T^{m,n} = mn$, $\ \dim\T_n[x] = n+1$.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Hodnost a Frobenius</span>
+<ul>
+<li>$\rank A$ = počet nenulových řádků v odstupňovaném tvaru $= \rank A^T$.</li>
+<li>Frobenius: řešitelná ⇔ $\rank A = \rank(A|\mathbf{b})$.</li>
+<li>$\dim\Ker A = n - \rank A$.</li>
+<li>Všechna řešení: $\mathbf{p} + \Ker A$.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Regulární matice ($n\times n$) — vše ekvivalentní</span>
+<p>$A$ regulární ⇔ $\Ker A = \{\mathbf{o}\}$ ⇔ $\rank A = n$ ⇔ $A \sim I$ ⇔ sloupce LN ⇔ $\exists A^{-1}$ ⇔ $\det A \neq 0$ ⇔ $0 \notin \sigma(A)$ ⇔ $A\mathbf{x} = \mathbf{b}$ má vždy právě 1 řešení.</p>
+<p>Inverze: $(A\mid I) \sim (I \mid A^{-1})$. $\ \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.</p>
+</div>
+
+<div class="box def"><span class="label">Determinanty</span>
+<ul>
+<li>$\det A = \sum_{\pi\in S_n}\sgn\pi\,\prod_i a_{i\pi(i)}$; $\ \sgn\pi = (-1)^{\#\text{inverzí}}$.</li>
+<li>Prohození: $-\det$; $\ R_i \to cR_i$: $c\cdot\det$; $\ R_i \to R_i + cR_j$: beze změny.</li>
+<li>Trojúhelníková: součin diagonály. $\det A^T = \det A$.</li>
+<li>$\det(AB) = \det A\det B$, $\ \det(cA) = c^n\det A$, $\ \det A^{-1} = 1/\det A$.</li>
+<li>Laplace: $\det A = \sum_j (-1)^{i+j}a_{ij}\det A_{ij}$.</li>
+<li>Cramer: $x_i = \det A_i / \det A$.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Lineární zobrazení</span>
+<ul>
+<li>$f(a\mathbf{x} + b\mathbf{y}) = af(\mathbf{x}) + bf(\mathbf{y})$; $\ f(\mathbf{o}) = \mathbf{o}$.</li>
+<li>$\dim\Ker f + \dim\Im f = \dim V$.</li>
+<li>Prosté ⇔ $\Ker f = \{\mathbf{o}\}$.</li>
+<li>$[f]_{B,C}$: $j$-tý sloupec $= (f(\mathbf{b}_j))_C$; $\ (f(\mathbf{x}))_C = [f]_{B,C}(\mathbf{x})_B$.</li>
+<li>$[g\circ f] = [g][f]$; $\ [\mathrm{id}]_{C,B} = [\mathrm{id}]_{B,C}^{-1}$.</li>
+</ul>
+</div>
+
+<div class="box def"><span class="label">Vlastní čísla</span>
+<ul>
+<li>$A\mathbf{x} = \lambda\mathbf{x}$, $\mathbf{x} \neq \mathbf{o}$; $\ \lambda$ je kořen $p_A(\lambda) = \det(A - \lambda I)$.</li>
+<li>Vlastní podprostor: $\Ker(A - \lambda I)$.</li>
+<li>$2\times2$: $p_A = \lambda^2 - \tr A\,\lambda + \det A$.</li>
+<li>$1 \leq$ geom. násobnost $\leq$ alg. násobnost.</li>
+<li>Diagonalizovatelná ⇔ báze z vlastních vektorů; $A = PDP^{-1}$, $A^k = PD^kP^{-1}$.</li>
+<li>$n$ různých vlastních čísel ⇒ diagonalizovatelná.</li>
+</ul>
+</div>
+
+</div>
+</main>
+</body>
+</html>

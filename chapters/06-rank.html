@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hodnost a Frobeniova věta — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="06-rank">
+<main class="content">
+<h1>Hodnost a Frobeniova věta</h1>
+<p class="lead">Hodnost matice je jediné číslo, které shrnuje, kolik „skutečně různých“ řádků (i sloupců) matice má. Pomocí ní rozhodneme o řešitelnosti soustavy a popíšeme strukturu všech jejích řešení.</p>
+
+<h2 id="hodnost">Hodnost matice</h2>
+<div class="box def"><span class="label">Definice <span class="name">· hodnost</span></span>
+<p>Hodnost matice $A \in \T^{m,n}$, značená $\rank A$ (v české literatuře také $h(A)$), je dimenze lineárního obalu jejích řádků (tzv. <strong>řádkového prostoru</strong>):
+$$\rank A = \dim\langle \text{řádky } A\rangle.$$
+Ekvivalentně: maximální počet lineárně nezávislých řádků.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· výpočet hodnosti</span></span>
+<p>Elementární řádkové úpravy nemění hodnost. Hodnost matice v odstupňovaném tvaru je rovna <strong>počtu nenulových řádků</strong> (= počtu pivotů).</p>
+</div>
+<div class="box ex"><span class="label">Příklad</span>
+$$\begin{pmatrix}1&2&3\\2&4&6\\1&1&1\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&0&0\\0&-1&-2\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-2\\0&0&0\end{pmatrix}\qquad\Rightarrow\qquad \rank A = 2.$$
+<p><a class="try" href="../tools.html?op=rank&A=1 2 3;2 4 6;1 1 1">Vyzkoušet v kalkulačce</a></p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· hodnost transponované matice</span></span>
+<p>$$\rank A = \rank A^T,$$
+tj. dimenze řádkového a <strong>sloupcového prostoru</strong> jsou vždy stejné. Maximální počet LN řádků = maximální počet LN sloupců.</p>
+</div>
+<p>Důsledky: $\rank A \leq \min(m, n)$; sloupcové úpravy hodnost také nemění; a $\rank(AB) \leq \min(\rank A, \rank B)$.</p>
+
+<h2 id="frobenius">Frobeniova věta</h2>
+<div class="box thm"><span class="label">Věta <span class="name">· Frobeniova</span></span>
+<p>Soustava $A\mathbf{x} = \mathbf{b}$ má řešení právě tehdy, když
+$$\rank A = \rank(A \,|\, \mathbf{b}).$$</p>
+</div>
+<p><em>Intuice:</em> soustava je řešitelná $\iff$ $\mathbf{b}$ je lineární kombinací sloupců $A$ $\iff$ přidáním sloupce $\mathbf{b}$ se sloupcový prostor nezvětší $\iff$ hodnost se nezmění. V odstupňovaném tvaru: $\rank(A|\mathbf{b}) &gt; \rank A$ nastane právě tehdy, když vznikne řádek $(0 \cdots 0 \mid c)$, $c \neq 0$.</p>
+
+<h2 id="struktura">Struktura množiny řešení</h2>
+<div class="box def"><span class="label">Definice <span class="name">· jádro matice</span></span>
+<p><strong>Jádro</strong> matice $A \in \T^{m,n}$ je množina řešení homogenní soustavy:
+$$\Ker A = \{\mathbf{x} \in \T^n : A\mathbf{x} = \mathbf{o}\}.$$
+Jde o podprostor $\T^n$.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· o dimenzi jádra</span></span>
+<p>$$\dim \Ker A = n - \rank A,$$
+kde $n$ je počet sloupců (neznámých). Tedy počet volných proměnných = počet neznámých − počet pivotů.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· řešení = partikulární + homogenní</span></span>
+<p>Je-li $\mathbf{p}$ jedno (partikulární) řešení soustavy $A\mathbf{x} = \mathbf{b}$, pak množina všech jejích řešení je
+$$\{\mathbf{p} + \mathbf{y} : \mathbf{y} \in \Ker A\} = \mathbf{p} + \Ker A.$$
+Je-li $(\mathbf{y}_1,\dots,\mathbf{y}_k)$ báze $\Ker A$, každé řešení má tvar $\mathbf{x} = \mathbf{p} + t_1\mathbf{y}_1 + \cdots + t_k\mathbf{y}_k$.</p>
+</div>
+<details><summary>Důkaz</summary>
+<p>Je-li $A\mathbf{y} = \mathbf{o}$, pak $A(\mathbf{p} + \mathbf{y}) = \mathbf{b} + \mathbf{o} = \mathbf{b}$. Naopak je-li $A\mathbf{x} = \mathbf{b}$, pak $A(\mathbf{x} - \mathbf{p}) = \mathbf{b} - \mathbf{b} = \mathbf{o}$, tedy $\mathbf{x} - \mathbf{p} \in \Ker A$.</p>
+</details>
+<p>Geometricky: množina řešení je „posunutý podprostor“ (afinní podprostor) — např. přímka nebo rovina, která nemusí procházet počátkem.</p>
+
+<div class="box note"><span class="label">Shrnutí pro $A \in \T^{m,n}$</span>
+<table class="simple">
+<tr><th>Podmínka</th><th>Řešení soustavy $A\mathbf{x} = \mathbf{b}$</th></tr>
+<tr><td>$\rank A &lt; \rank(A|\mathbf{b})$</td><td>žádné</td></tr>
+<tr><td>$\rank A = \rank(A|\mathbf{b}) = n$</td><td>právě jedno</td></tr>
+<tr><td>$\rank A = \rank(A|\mathbf{b}) &lt; n$</td><td>$\mathbf{p} + \Ker A$, kde $\dim\Ker A = n - \rank A \geq 1$</td></tr>
+</table>
+</div>
+
+<div class="box ex"><span class="label">Příklad</span>
+<p>Popište všechna řešení soustavy s rozšířenou maticí</p>
+$$\left(\begin{array}{cccc|c}1&1&0&2&3\\0&1&1&1&2\\1&2&1&3&5\end{array}\right)\sim\left(\begin{array}{cccc|c}1&1&0&2&3\\0&1&1&1&2\\0&1&1&1&2\end{array}\right)\sim\left(\begin{array}{cccc|c}1&0&-1&1&1\\0&1&1&1&2\\0&0&0&0&0\end{array}\right)$$
+<p>$\rank A = \rank(A|\mathbf{b}) = 2 &lt; 4$, $\dim \Ker A = 2$. Volné proměnné $x_3 = s, x_4 = t$:</p>
+$$\mathbf{x} = \begin{pmatrix}1\\2\\0\\0\end{pmatrix} + s\begin{pmatrix}1\\-1\\1\\0\end{pmatrix} + t\begin{pmatrix}-1\\-1\\0\\1\end{pmatrix}.$$
+<p><a class="try" href="../tools.html?op=solve&A=1 1 0 2 | 3;0 1 1 1 | 2;1 2 1 3 | 5">Vyzkoušet v kalkulačce</a></p>
+</div>
+
+<div class="quiz">
+<p class="q">Matice $A$ je typu $4 \times 6$ a $\rank A = 4$. Co platí pro $A\mathbf{x} = \mathbf{b}$?</p>
+<ol class="opts">
+<li>Pro některá $\mathbf{b}$ nemá řešení.</li>
+<li data-ok>Pro každé $\mathbf{b}$ má nekonečně mnoho řešení (nad $\R$).</li>
+<li>Pro každé $\mathbf{b}$ má právě jedno řešení.</li>
+</ol>
+<p class="explain">$\rank(A|\mathbf{b}) \leq 4$ (jen 4 řádky) a $\geq \rank A = 4$, takže hodnosti se rovnají a soustava je vždy řešitelná. $\dim \Ker A = 6 - 4 = 2$.</p>
+</div>
+<div class="quiz">
+<p class="q">Matice $A \in \R^{5,3}$ má lineárně nezávislé sloupce. Kolik řešení má $A\mathbf{x} = \mathbf{o}$?</p>
+<ol class="opts">
+<li data-ok>právě jedno</li>
+<li>nekonečně mnoho</li>
+<li>záleží na konkrétní matici</li>
+</ol>
+<p class="explain">$\rank A = 3 = n$, takže $\dim\Ker A = 0$ — jen triviální řešení.</p>
+</div>
+<div class="quiz">
+<p class="q">Může mít matice typu $3 \times 5$ hodnost 4?</p>
+<ol class="opts">
+<li>Ano</li>
+<li data-ok>Ne</li>
+</ol>
+<p class="explain">$\rank A \leq \min(m, n) = 3$.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Určete hodnost matice $\begin{pmatrix}1&2&1&0\\2&5&3&1\\1&3&2&a\end{pmatrix}$ v závislosti na $a \in \R$.</p>
+<details><summary>Řešení</summary>
+<p>$\sim\begin{pmatrix}1&2&1&0\\0&1&1&1\\0&1&1&a\end{pmatrix}\sim\begin{pmatrix}1&2&1&0\\0&1&1&1\\0&0&0&a-1\end{pmatrix}$. Pro $a = 1$ je hodnost 2, jinak 3.</p>
+</details>
+<p><strong>2.</strong> Pro která $\lambda \in \R$ je soustava $\ x + y + z = 1,\ \ x + \lambda y + z = 1,\ \ x + y + \lambda z = \lambda\ $ řešitelná? Kdy má právě jedno řešení?</p>
+<details><summary>Řešení</summary>
+<p>$\left(\begin{array}{ccc|c}1&1&1&1\\1&\lambda&1&1\\1&1&\lambda&\lambda\end{array}\right)\sim\left(\begin{array}{ccc|c}1&1&1&1\\0&\lambda-1&0&0\\0&0&\lambda-1&\lambda-1\end{array}\right)$.</p>
+<p>Pro $\lambda \neq 1$: hodnost 3, právě jedno řešení $(0, 0, 1)^T$. Pro $\lambda = 1$: zbude jedna rovnice $x + y + z = 1$, hodnost 1 = hodnost rozšířené matice, nekonečně mnoho řešení. Soustava je tedy řešitelná pro všechna $\lambda$.</p>
+</details>
+<p><strong>3.</strong> Dokažte: je-li $A \in \T^{n,n}$ a $\Ker A = \{\mathbf{o}\}$, pak $A\mathbf{x} = \mathbf{b}$ má pro každé $\mathbf{b}$ právě jedno řešení.</p>
+<details><summary>Řešení</summary><p>$\rank A = n - \dim\Ker A = n$. Rozšířená matice má $n$ řádků, takže $\rank(A|\mathbf{b}) = n$ a soustava je řešitelná. Řešení je $\mathbf{p} + \Ker A = \{\mathbf{p}\}$.</p></details>
+</main>
+</body>
+</html>

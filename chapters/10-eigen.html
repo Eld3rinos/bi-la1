@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlastní čísla a vlastní vektory — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="10-eigen">
+<main class="content">
+<h1>Vlastní čísla a vlastní vektory</h1>
+<p class="lead">Vlastní vektor je směr, který zobrazení nemění — jen ho natáhne nebo zkrátí. Najdeme-li dost vlastních vektorů na celou bázi, je matice v této bázi diagonální, a tím pádem se s ní velmi snadno počítá.</p>
+
+<h2 id="definice">Definice</h2>
+<div class="box def"><span class="label">Definice <span class="name">· vlastní číslo a vlastní vektor</span></span>
+<p>Nechť $A \in \T^{n,n}$. Číslo $\lambda \in \T$ je <strong>vlastní číslo</strong> matice $A$, pokud existuje <strong>nenulový</strong> vektor $\mathbf{x} \in \T^n$ takový, že
+$$A\mathbf{x} = \lambda\mathbf{x}.$$
+Vektor $\mathbf{x}$ se pak nazývá <strong>vlastní vektor</strong> příslušný vlastnímu číslu $\lambda$. Množina všech vlastních čísel je <strong>spektrum</strong> $\sigma(A)$.</p>
+</div>
+<p>Nulový vektor nikdy není vlastní vektor (rovnost $A\mathbf{o} = \lambda\mathbf{o}$ platí triviálně pro každé $\lambda$). Vlastní číslo ale nulové být může — $0 \in \sigma(A)$ právě když $A$ je singulární.</p>
+<p>Geometricky (viz <a href="#vizualizace">vizualizace</a>): vlastní vektory leží na přímkách, které zobrazení $\mathbf{x}\mapsto A\mathbf{x}$ zobrazí samy na sebe.</p>
+
+<h2 id="charpoly">Charakteristický polynom</h2>
+<p>$A\mathbf{x} = \lambda\mathbf{x} \iff (A - \lambda I)\mathbf{x} = \mathbf{o}$. Netriviální řešení existuje, právě když $A - \lambda I$ je singulární, tj. $\det(A - \lambda I) = 0$.</p>
+<div class="box def"><span class="label">Definice <span class="name">· charakteristický polynom</span></span>
+<p>$$p_A(\lambda) = \det(A - \lambda I)$$
+je polynom stupně $n$ v proměnné $\lambda$. Vlastní čísla $A$ jsou právě <strong>kořeny charakteristického polynomu</strong> ležící v $\T$.</p>
+</div>
+<div class="box note"><span class="label">Užitečné vztahy</span>
+<p>Pro $A \in \T^{2,2}$: $\ p_A(\lambda) = \lambda^2 - (\tr A)\lambda + \det A$, kde $\tr A = a_{11} + a_{22}$ je stopa.</p>
+<p>Obecně (nad $\C$, s násobnostmi): součet vlastních čísel $= \tr A$, součin vlastních čísel $= \det A$.</p>
+<p>Vlastní čísla trojúhelníkové matice jsou prvky na diagonále.</p>
+</div>
+<div class="box warn"><span class="label">Pozor na těleso</span>
+<p>Matice $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ (rotace o $90°$) má $p_A(\lambda) = \lambda^2 + 1$ — nad $\R$ nemá žádná vlastní čísla, nad $\C$ má $\pm i$. Existence vlastních čísel závisí na tělese.</p>
+</div>
+
+<h2 id="postup">Postup výpočtu</h2>
+<ol>
+<li>Spočtěte $p_A(\lambda) = \det(A - \lambda I)$ a najděte jeho kořeny $\lambda_1, \dots, \lambda_k$.</li>
+<li>Pro každé $\lambda_i$ vyřešte homogenní soustavu $(A - \lambda_i I)\mathbf{x} = \mathbf{o}$. Nenulová řešení jsou vlastní vektory; množina všech řešení je <strong>vlastní podprostor</strong> $\Ker(A - \lambda_i I)$.</li>
+</ol>
+<div class="box ex"><span class="label">Příklad</span>
+<p>$A = \begin{pmatrix}4&1\\2&3\end{pmatrix}$: $\ p_A(\lambda) = \lambda^2 - 7\lambda + 10 = (\lambda - 2)(\lambda - 5)$, vlastní čísla $2$ a $5$.</p>
+<p>$\lambda = 2$: $\ A - 2I = \begin{pmatrix}2&1\\2&1\end{pmatrix}\sim\begin{pmatrix}2&1\\0&0\end{pmatrix}$, $\ \Ker = \langle(1, -2)^T\rangle$.</p>
+<p>$\lambda = 5$: $\ A - 5I = \begin{pmatrix}-1&1\\2&-2\end{pmatrix}\sim\begin{pmatrix}-1&1\\0&0\end{pmatrix}$, $\ \Ker = \langle(1, 1)^T\rangle$.</p>
+<p>Kontrola: $A(1,1)^T = (5,5)^T = 5\,(1,1)^T$. ✓</p>
+<p><a class="try" href="../tools.html?op=eigen&A=4 1;2 3">Vyzkoušet v kalkulačce</a></p>
+</div>
+
+<h2 id="nasobnosti">Násobnosti</h2>
+<div class="box def"><span class="label">Definice <span class="name">· algebraická a geometrická násobnost</span></span>
+<p><strong>Algebraická násobnost</strong> vlastního čísla $\lambda$ je jeho násobnost jako kořene $p_A$. <strong>Geometrická násobnost</strong> je $\dim\Ker(A - \lambda I) = n - \rank(A - \lambda I)$, tj. počet lineárně nezávislých vlastních vektorů.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>Pro každé vlastní číslo platí $\ 1 \leq \text{geometrická násobnost} \leq \text{algebraická násobnost}$.</p>
+</div>
+<div class="box ex"><span class="label">Příklad</span>
+<p>$A = \begin{pmatrix}2&1\\0&2\end{pmatrix}$: $p_A(\lambda) = (2-\lambda)^2$, takže $\lambda = 2$ má algebraickou násobnost 2. Ale $A - 2I = \begin{pmatrix}0&1\\0&0\end{pmatrix}$ má hodnost 1, geometrická násobnost je jen $2 - 1 = 1$.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>Vlastní vektory příslušné navzájem <strong>různým</strong> vlastním číslům jsou lineárně nezávislé.</p>
+</div>
+
+<h2 id="diagonalizace">Podobnost a diagonalizace</h2>
+<div class="box def"><span class="label">Definice <span class="name">· podobné matice</span></span>
+<p>Matice $A, B \in \T^{n,n}$ jsou <strong>podobné</strong>, pokud existuje regulární $P$ s $A = PBP^{-1}$. Podobné matice mají stejný charakteristický polynom, a tedy stejná vlastní čísla, determinant, stopu i hodnost.</p>
+</div>
+<div class="box def"><span class="label">Definice <span class="name">· diagonalizovatelná matice</span></span>
+<p>$A$ je <strong>diagonalizovatelná</strong>, pokud je podobná diagonální matici: $A = PDP^{-1}$, $D$ diagonální.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· kritérium diagonalizovatelnosti</span></span>
+<p>$A \in \T^{n,n}$ je diagonalizovatelná $\iff$ existuje báze $\T^n$ složená z vlastních vektorů $A$ $\iff$ $p_A$ se rozkládá na lineární činitele nad $\T$ a pro každé vlastní číslo je geometrická násobnost rovna algebraické.</p>
+<p>Pak $P = (\mathbf{x}_1 | \cdots | \mathbf{x}_n)$ má ve sloupcích vlastní vektory a $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ příslušná vlastní čísla (ve stejném pořadí).</p>
+</div>
+<div class="box thm"><span class="label">Důsledek</span>
+<p>Má-li $A \in \T^{n,n}$ $n$ <strong>navzájem různých</strong> vlastních čísel v $\T$, je diagonalizovatelná.</p>
+</div>
+<div class="box ex"><span class="label">Příklad <span class="name">· mocnina matice</span></span>
+<p>Pro $A = \begin{pmatrix}4&1\\2&3\end{pmatrix}$ z předchozího příkladu je
+$$P = \begin{pmatrix}1&1\\-2&1\end{pmatrix},\quad D = \begin{pmatrix}2&0\\0&5\end{pmatrix},\quad P^{-1} = \frac{1}{3}\begin{pmatrix}1&-1\\2&1\end{pmatrix}.$$
+Pak $A^k = PD^kP^{-1}$ a $D^k = \operatorname{diag}(2^k, 5^k)$:
+$$A^k = \frac13\begin{pmatrix}2^k + 2\cdot 5^k & -2^k + 5^k\\ -2^{k+1} + 2\cdot 5^k & 2^{k+1} + 5^k\end{pmatrix}.$$
+Pro $k = 1$ dostaneme $\frac13\begin{pmatrix}12&3\\6&9\end{pmatrix} = A$. ✓</p>
+</div>
+
+<h2 id="vizualizace">Vizualizace</h2>
+<p>Fialové čárkované přímky jsou vlastní směry. Vektor ležící na nich se zobrazí na svůj násobek. Zkuste šedý vektor $\mathbf{v}$ přetáhnout na vlastní přímku — zelený obraz $A\mathbf{v}$ s ním splyne co do směru. Vyzkoušejte rotaci (žádné reálné vlastní směry) nebo zkosení (jen jeden).</p>
+<div class="tool-panel"><div class="viz-map" data-a="4" data-b="1" data-c="2" data-d="3"></div></div>
+
+<div class="quiz">
+<p class="q">Jaká jsou vlastní čísla matice $\begin{pmatrix}3&7&-1\\0&-2&5\\0&0&4\end{pmatrix}$?</p>
+<ol class="opts">
+<li>$7, 5, -1$</li>
+<li data-ok>$3, -2, 4$</li>
+<li>$5$ (stopa)</li>
+</ol>
+<p class="explain">Matice je horní trojúhelníková, takže $\det(A - \lambda I) = (3-\lambda)(-2-\lambda)(4-\lambda)$.</p>
+</div>
+<div class="quiz">
+<p class="q">$A \in \R^{3,3}$ má vlastní čísla $1, 2, 3$. Je diagonalizovatelná?</p>
+<ol class="opts">
+<li data-ok>Ano, vždy</li>
+<li>Jen pokud je symetrická</li>
+<li>Nelze rozhodnout</li>
+</ol>
+<p class="explain">Tři různá vlastní čísla dávají tři lineárně nezávislé vlastní vektory, tedy bázi $\R^3$.</p>
+</div>
+<div class="quiz">
+<p class="q">Je-li $\mathbf{x}$ vlastní vektor $A$ pro $\lambda$, čemu se rovná $A^3\mathbf{x}$?</p>
+<ol class="opts">
+<li>$3\lambda\mathbf{x}$</li>
+<li data-ok>$\lambda^3\mathbf{x}$</li>
+<li>$\lambda\mathbf{x}$</li>
+</ol>
+<p class="explain">$A^3\mathbf{x} = A^2(\lambda\mathbf{x}) = \lambda A(A\mathbf{x}) = \lambda^2 A\mathbf{x} = \lambda^3\mathbf{x}$.</p>
+</div>
+<div class="quiz">
+<p class="q">Matice $A \in \R^{3,3}$ má $\det A = 0$. Co určitě platí?</p>
+<ol class="opts">
+<li>$A$ nemá vlastní čísla</li>
+<li data-ok>$0$ je vlastní číslo $A$</li>
+<li>$A$ není diagonalizovatelná</li>
+</ol>
+<p class="explain">$p_A(0) = \det(A - 0 I) = \det A = 0$. Diagonalizovatelná být může — např. nulová matice je diagonální.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Najděte vlastní čísla a vlastní vektory matice $\begin{pmatrix}1&2\\2&1\end{pmatrix}$.</p>
+<details><summary>Řešení</summary><p>$p(\lambda) = \lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1)$. Pro $\lambda = 3$: $\Ker\begin{pmatrix}-2&2\\2&-2\end{pmatrix} = \langle(1,1)^T\rangle$. Pro $\lambda = -1$: $\Ker\begin{pmatrix}2&2\\2&2\end{pmatrix} = \langle(1,-1)^T\rangle$.</p></details>
+<p><strong>2.</strong> Rozhodněte, zda je $A = \begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}$ diagonalizovatelná.</p>
+<details><summary>Řešení</summary><p>Vlastní čísla $2$ (alg. násobnost 2) a $3$. $A - 2I = \begin{pmatrix}0&1&0\\0&0&0\\0&0&1\end{pmatrix}$ má hodnost 2, takže geometrická násobnost čísla 2 je $3 - 2 = 1 &lt; 2$. <strong>Není diagonalizovatelná.</strong></p>
+<p><a class="try" href="../tools.html?op=eigen&A=2 1 0;0 2 0;0 0 3">Ověřit v kalkulačce</a></p></details>
+<p><strong>3.</strong> Najděte vlastní čísla matice $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ nad $\mathbb{Z}_5$.</p>
+<details><summary>Řešení</summary><p>$p(\lambda) = \lambda^2 - \lambda - 1$. Dosazením $\lambda = 0,1,2,3,4$: $p(0) = 4$, $p(1) = 4$, $p(2) = 1$, $p(3) = 5 = 0$, $p(4) = 11 = 1$. Jediné vlastní číslo je $\lambda = 3$ (dvojnásobný kořen: $\lambda^2 - \lambda - 1 = (\lambda - 3)^2$ v $\mathbb{Z}_5$).</p>
+<p><a class="try" href="../tools.html?op=eigen&A=1 1;1 0&field=zp&p=5">Ověřit v kalkulačce</a></p></details>
+</main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Determinanty — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="08-determinants">
+<main class="content">
+<h1>Determinanty</h1>
+<p class="lead">Determinant přiřazuje čtvercové matici jedno číslo, které rozhoduje o její regularitě. Geometricky udává, kolikrát zobrazení $\mathbf{x}\mapsto A\mathbf{x}$ zvětší objemy (a zda obrátí orientaci).</p>
+
+<h2 id="permutace">Permutace</h2>
+<div class="box def"><span class="label">Definice <span class="name">· permutace, inverze, znaménko</span></span>
+<p><strong>Permutace</strong> množiny $\{1,\dots,n\}$ je bijekce $\pi : \{1,\dots,n\} \to \{1,\dots,n\}$; všechny tvoří množinu $S_n$, $|S_n| = n!$. Zapisujeme ji např. jako $\pi = (\pi(1), \pi(2), \dots, \pi(n))$.</p>
+<p><strong>Inverze</strong> v permutaci je dvojice $i &lt; j$ s $\pi(i) &gt; \pi(j)$. <strong>Znaménko</strong> permutace je $\sgn \pi = (-1)^{\text{počet inverzí}}$. Permutace je <strong>sudá</strong> ($\sgn = 1$) nebo <strong>lichá</strong> ($\sgn = -1$).</p>
+</div>
+<div class="box ex"><span class="label">Příklad</span>
+<p>$\pi = (3, 1, 4, 2)$: inverze tvoří dvojice hodnot $(3,1), (3,2), (4,2)$ — celkem 3, tedy $\sgn\pi = -1$.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>Prohození dvou prvků (transpozice) změní znaménko permutace. Navíc $\sgn(\pi\circ\sigma) = \sgn\pi\cdot\sgn\sigma$ a $\sgn \pi^{-1} = \sgn \pi$.</p>
+</div>
+
+<h2 id="definice">Definice determinantu</h2>
+<div class="box def"><span class="label">Definice <span class="name">· determinant</span></span>
+<p>Determinant matice $A \in \T^{n,n}$ je
+$$\det A = \sum_{\pi \in S_n} \sgn\pi \cdot a_{1\pi(1)}\,a_{2\pi(2)} \cdots a_{n\pi(n)}.$$
+Každý sčítanec je součin $n$ prvků, z každého řádku i sloupce právě jednoho. Značíme také $|A|$.</p>
+</div>
+<p>Pro malé matice dostaneme známé vzorce:</p>
+$$\begin{vmatrix}a&b\c&d\end{vmatrix} = ad - bc,$$
+$$\begin{aligned}\begin{vmatrix}a_{11}&a_{12}&a_{13}\a_{21}&a_{22}&a_{23}\a_{31}&a_{32}&a_{33}\end{vmatrix} = {}&a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}\ &- a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}.\end{aligned}$$
+<p>Druhý vzorec je <strong>Sarrusovo pravidlo</strong> (tři „diagonály“ dolů s plusem, tři nahoru s mínusem). <strong>Platí jen pro $3\times 3$!</strong> Pro $n \geq 4$ je sčítanců $n!$ a počítáme jinak.</p>
+
+<h2 id="vlastnosti">Vlastnosti</h2>
+<div class="box thm"><span class="label">Věta <span class="name">· základní vlastnosti</span></span>
+<ol>
+<li>$\det A^T = \det A$ — vše, co platí pro řádky, platí i pro sloupce.</li>
+<li>Determinant <strong>trojúhelníkové</strong> matice je součin prvků na diagonále. Speciálně $\det I = 1$.</li>
+<li>Má-li $A$ nulový řádek nebo dva stejné řádky, je $\det A = 0$.</li>
+<li>Determinant je lineární v každém řádku zvlášť.</li>
+<li>$\det(AB) = \det A \cdot \det B$ (věta o násobení determinantů).</li>
+<li>$\det(cA) = c^n\det A$ pro $A \in \T^{n,n}$. (Pozor, ne $c\det A$!)</li>
+</ol>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· vliv řádkových úprav</span></span>
+<table class="simple">
+<tr><th>Úprava</th><th>Účinek na determinant</th></tr>
+<tr><td>$R_i \leftrightarrow R_j$</td><td>změní znaménko: $\det \to -\det$</td></tr>
+<tr><td>$R_i \to c\,R_i$</td><td>vynásobí $c$: $\det \to c\cdot\det$</td></tr>
+<tr><td>$R_i \to R_i + c\,R_j$</td><td><strong>nezmění</strong></td></tr>
+</table>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· charakterizace regularity</span></span>
+<p>$$A \text{ je regulární} \iff \det A \neq 0.$$
+Pro regulární $A$ navíc $\det A^{-1} = \dfrac{1}{\det A}$.</p>
+</div>
+
+<h2 id="vypocet">Výpočet pomocí GEM</h2>
+<p>Nejefektivnější metoda: GEM převedeme matici na horní trojúhelníkovou, přitom si pamatujeme prohození řádků (a případná násobení řádků), a nakonec vynásobíme diagonálu.</p>
+<div class="box ex"><span class="label">Příklad</span>
+$$\begin{vmatrix}1&2&0&3\\2&1&4&0\\0&3&1&2\\1&0&2&1\end{vmatrix}
+= \begin{vmatrix}1&2&0&3\\0&-3&4&-6\\0&3&1&2\\0&-2&2&-2\end{vmatrix}
+= \begin{vmatrix}1&2&0&3\\0&-3&4&-6\\0&0&5&-4\\0&0&-\frac{2}{3}&2\end{vmatrix}
+= \begin{vmatrix}1&2&0&3\\0&-3&4&-6\\0&0&5&-4\\0&0&0&\frac{22}{15}\end{vmatrix}$$
+<p>Použili jsme jen přičítání násobků řádků, takže determinant se nezměnil:
+$\det A = 1\cdot(-3)\cdot 5\cdot\tfrac{22}{15} = -22$.</p>
+<p><a class="try" href="../tools.html?op=det&A=1 2 0 3;2 1 4 0;0 3 1 2;1 0 2 1">Vyzkoušet v kalkulačce</a></p>
+</div>
+
+<h2 id="laplace">Laplaceův rozvoj</h2>
+<div class="box def"><span class="label">Definice <span class="name">· minor a algebraický doplněk</span></span>
+<p>Označme $A_{ij}$ matici vzniklou z $A$ vynecháním $i$-tého řádku a $j$-tého sloupce. Číslo $(-1)^{i+j}\det A_{ij}$ je <strong>algebraický doplněk</strong> prvku $a_{ij}$.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· Laplaceův rozvoj podle $i$-tého řádku</span></span>
+<p>$$\det A = \sum_{j=1}^{n} (-1)^{i+j}\,a_{ij}\det A_{ij}.$$
+Analogicky lze rozvíjet podle libovolného sloupce. Znaménka tvoří šachovnici $\begin{smallmatrix}+&-&+\\-&+&-\\+&-&+\end{smallmatrix}$.</p>
+</div>
+<div class="box ex"><span class="label">Příklad</span>
+<p>Rozvoj podle 2. sloupce (obsahuje dvě nuly):</p>
+$$\begin{vmatrix}1&0&2\\3&4&5\\-1&0&1\end{vmatrix} = (-1)^{2+2}\cdot 4\cdot\begin{vmatrix}1&2\\-1&1\end{vmatrix} = 4\cdot(1 + 2) = 12.$$
+</div>
+<div class="box note"><span class="label">Tip</span>
+<p>Kombinujte: řádkovými úpravami vyrobte v jednom sloupci co nejvíce nul, a pak podle něj rozviňte.</p>
+</div>
+
+<h2 id="cramer">Cramerovo pravidlo a adjungovaná matice</h2>
+<div class="box thm"><span class="label">Věta <span class="name">· Cramerovo pravidlo</span></span>
+<p>Je-li $A$ regulární, má soustava $A\mathbf{x} = \mathbf{b}$ jediné řešení
+$$x_i = \frac{\det A_i}{\det A},$$
+kde $A_i$ vznikne z $A$ nahrazením $i$-tého sloupce vektorem $\mathbf{b}$.</p>
+</div>
+<div class="box ex"><span class="label">Příklad</span>
+<p>$2x + y = 5,\ \ x - y = 1$: $\det A = \begin{vmatrix}2&1\\1&-1\end{vmatrix} = -3$, $\ x = \frac{1}{-3}\begin{vmatrix}5&1\\1&-1\end{vmatrix} = \frac{-6}{-3} = 2$, $\ y = \frac{1}{-3}\begin{vmatrix}2&5\\1&1\end{vmatrix} = \frac{-3}{-3} = 1$.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· inverze pomocí adjungované matice</span></span>
+<p>Adjungovaná matice $\adj A$ má na pozici $(i,j)$ algebraický doplněk prvku $a_{ji}$ (pozor na transpozici!). Platí $A\cdot\adj A = \det A \cdot I$, a pro regulární $A$
+$$A^{-1} = \frac{1}{\det A}\adj A.$$</p>
+</div>
+<p>Cramerovo pravidlo i adjungovaná matice jsou užitečné teoreticky (např. pro matice s parametrem), pro numerický výpočet je GEM výrazně rychlejší.</p>
+
+<div class="quiz">
+<p class="q">$A \in \R^{3,3}$ a $\det A = 2$. Čemu se rovná $\det(2A)$?</p>
+<ol class="opts">
+<li>4</li>
+<li data-ok>16</li>
+<li>8</li>
+<li>6</li>
+</ol>
+<p class="explain">$\det(2A) = 2^3\det A = 8 \cdot 2 = 16$ — každý ze 3 řádků se násobí dvěma.</p>
+</div>
+<div class="quiz">
+<p class="q">Co se stane s determinantem, když provedeme $R_1 \to R_1 + 5R_3$ a pak $R_2 \leftrightarrow R_3$?</p>
+<ol class="opts">
+<li>Vynásobí se $-5$</li>
+<li data-ok>Změní znaménko</li>
+<li>Nezmění se</li>
+<li>Vynásobí se 5</li>
+</ol>
+<p class="explain">Přičtení násobku řádku determinant nemění, prohození řádků mění znaménko.</p>
+</div>
+<div class="quiz">
+<p class="q">$\det A = 3$, $\det B = -2$ (obě $n\times n$). Čemu je rovno $\det(A^{-1}B^TA)$?</p>
+<ol class="opts">
+<li data-ok>$-2$</li>
+<li>$-\tfrac{2}{9}$</li>
+<li>$-18$</li>
+<li>$\tfrac{2}{3}$</li>
+</ol>
+<p class="explain">$\det(A^{-1})\det(B^T)\det A = \frac{1}{3}\cdot(-2)\cdot 3 = -2$.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Určete znaménko permutace $(2, 4, 1, 5, 3)$.</p>
+<details><summary>Řešení</summary><p>Inverze: $(2,1), (4,1), (4,3), (5,3)$ — čtyři, permutace je sudá, $\sgn = 1$.</p></details>
+<p><strong>2.</strong> Spočtěte $\begin{vmatrix}2&1&3\\0&-1&4\\1&2&0\end{vmatrix}$.</p>
+<details><summary>Řešení</summary><p>Sarrus: $2\cdot(-1)\cdot 0 + 1\cdot 4\cdot 1 + 3\cdot 0\cdot 2 - 3\cdot(-1)\cdot 1 - 2\cdot 4\cdot 2 - 1\cdot 0\cdot 0 = 0 + 4 + 0 + 3 - 16 - 0 = -9$.</p></details>
+<p><strong>3.</strong> Pro která $a$ je matice $\begin{pmatrix}1&1&1\\1&a&1\\1&1&a\end{pmatrix}$ regulární?</p>
+<details><summary>Řešení</summary><p>Odečtením 1. řádku od ostatních: $\begin{vmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{vmatrix} = (a-1)^2$. Regulární pro $a \neq 1$.</p></details>
+<p><strong>4.</strong> Ukažte, že pro $A \in \R^{n,n}$ s $A^TA = I$ je $\det A = \pm 1$.</p>
+<details><summary>Řešení</summary><p>$1 = \det I = \det(A^TA) = \det A^T\det A = (\det A)^2$.</p></details>
+</main>
+</body>
+</html>

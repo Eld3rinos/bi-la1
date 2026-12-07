@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regulární matice a inverze — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="07-inverse">
+<main class="content">
+<h1>Regulární matice a inverze</h1>
+<p class="lead">Čtvercová matice je regulární, pokud „nic neztrácí“ — soustava s ní má vždy právě jedno řešení. Takovou matici lze invertovat a inverzi spočítáme stejnou GEM, jakou už známe.</p>
+
+<h2 id="regularni">Regulární a singulární matice</h2>
+<div class="box def"><span class="label">Definice <span class="name">· regulární matice</span></span>
+<p>Čtvercová matice $A \in \T^{n,n}$ je <strong>regulární</strong>, pokud homogenní soustava $A\mathbf{x} = \mathbf{o}$ má pouze triviální řešení. V opačném případě je <strong>singulární</strong>.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· ekvivalentní podmínky regularity</span></span>
+<p>Pro $A \in \T^{n,n}$ jsou následující tvrzení ekvivalentní:</p>
+<ol>
+<li>$A$ je regulární, tj. $\Ker A = \{\mathbf{o}\}$,</li>
+<li>$\rank A = n$,</li>
+<li>sloupce (ekvivalentně řádky) $A$ jsou lineárně nezávislé a tvoří bázi $\T^n$,</li>
+<li>$A \sim I_n$ (GEM vede k jednotkové matici),</li>
+<li>soustava $A\mathbf{x} = \mathbf{b}$ má pro každé $\mathbf{b}$ právě jedno řešení,</li>
+<li>existuje inverzní matice $A^{-1}$,</li>
+<li>$\det A \neq 0$ (viz <a href="08-determinants.html">kapitola 8</a>),</li>
+<li>$0$ není vlastní číslo $A$ (viz <a href="10-eigen.html">kapitola 10</a>).</li>
+</ol>
+</div>
+
+<h2 id="inverze">Inverzní matice</h2>
+<div class="box def"><span class="label">Definice <span class="name">· inverzní matice</span></span>
+<p>Matice $X \in \T^{n,n}$ je <strong>inverzní</strong> k $A \in \T^{n,n}$, pokud
+$$AX = XA = I_n.$$
+Značíme ji $A^{-1}$. Inverze, pokud existuje, je určena jednoznačně.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>Pro čtvercové matice stačí ověřit jednu z rovností: je-li $AX = I$, pak už i $XA = I$ (a $A$ je regulární).</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· vlastnosti inverze</span></span>
+<p>Pro regulární $A, B \in \T^{n,n}$ a $c \neq 0$:</p>
+$$(A^{-1})^{-1} = A,\qquad (AB)^{-1} = B^{-1}A^{-1},\qquad (A^T)^{-1} = (A^{-1})^T,\qquad (cA)^{-1} = c^{-1}A^{-1}.$$
+<p>Součin regulárních matic je regulární. Součet regulárních matic regulární být nemusí ($I + (-I) = \Theta$).</p>
+</div>
+<details><summary>Proč $(AB)^{-1} = B^{-1}A^{-1}$</summary>
+<p>$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = AA^{-1} = I$. Intuice: kdo se ráno obuje nejdřív ponožky a pak boty, večer zouvá nejdřív boty.</p>
+</details>
+
+<h2 id="vypocet">Výpočet inverze GEM</h2>
+<div class="box def"><span class="label">Algoritmus</span>
+<p>Zapíšeme matici $(A \mid I_n)$ a řádkovými úpravami ji převedeme do tvaru $(I_n \mid X)$. Pak $X = A^{-1}$. Pokud levou část na $I_n$ převést nelze (vznikne nulový řádek), je $A$ singulární a inverze neexistuje.</p>
+</div>
+<p><em>Proč to funguje:</em> řádkové úpravy jsou násobení zleva elementárními maticemi. Je-li $E_k\cdots E_1 A = I$, pak $P = E_k \cdots E_1 = A^{-1}$ a tytéž úpravy provedené na $I$ dají $P\,I = A^{-1}$.</p>
+<div class="box ex"><span class="label">Příklad</span>
+$$\left(\begin{array}{ccc|ccc}2&1&1&1&0&0\\1&3&2&0&1&0\\1&0&0&0&0&1\end{array}\right)
+\xrightarrow{R_1 \leftrightarrow R_3}
+\left(\begin{array}{ccc|ccc}1&0&0&0&0&1\\1&3&2&0&1&0\\2&1&1&1&0&0\end{array}\right)
+\xrightarrow[R_3 \to R_3 - 2R_1]{R_2 \to R_2 - R_1}
+\left(\begin{array}{ccc|ccc}1&0&0&0&0&1\\0&3&2&0&1&-1\\0&1&1&1&0&-2\end{array}\right)$$
+$$\xrightarrow{R_2 \leftrightarrow R_3}
+\left(\begin{array}{ccc|ccc}1&0&0&0&0&1\\0&1&1&1&0&-2\\0&3&2&0&1&-1\end{array}\right)
+\xrightarrow{R_3 \to R_3 - 3R_2}
+\left(\begin{array}{ccc|ccc}1&0&0&0&0&1\\0&1&1&1&0&-2\\0&0&-1&-3&1&5\end{array}\right)$$
+$$\xrightarrow{R_3 \to -R_3}
+\left(\begin{array}{ccc|ccc}1&0&0&0&0&1\\0&1&1&1&0&-2\\0&0&1&3&-1&-5\end{array}\right)
+\xrightarrow{R_2 \to R_2 - R_3}
+\left(\begin{array}{ccc|ccc}1&0&0&0&0&1\\0&1&0&-2&1&3\\0&0&1&3&-1&-5\end{array}\right)$$
+<p>Tedy $A^{-1} = \begin{pmatrix}0&0&1\\-2&1&3\\3&-1&-5\end{pmatrix}$. Vždy se vyplatí zkouška $AA^{-1} = I$.</p>
+<p><a class="try" href="../tools.html?op=inverse&A=2 1 1;1 3 2;1 0 0">Vyzkoušet v kalkulačce</a></p>
+</div>
+
+<div class="box note"><span class="label">Vzorec pro matice 2×2</span>
+<p>$$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\qquad ad - bc \neq 0.$$
+Prohodit prvky na diagonále, změnit znaménka mimo ni, vydělit determinantem.</p>
+</div>
+
+<h2 id="rovnice">Maticové rovnice</h2>
+<p>Je-li $A$ regulární, má rovnice $AX = B$ jediné řešení $X = A^{-1}B$, a rovnice $XA = B$ řešení $X = BA^{-1}$. Pozor na stranu, ze které násobíme! Rovnici $AX = B$ lze řešit i bez počítání inverze: upravíme $(A \mid B) \sim (I \mid X)$.</p>
+<p>Soustavu $A\mathbf{x} = \mathbf{b}$ s regulární $A$ lze teoreticky řešit jako $\mathbf{x} = A^{-1}\mathbf{b}$, ale v praxi je GEM přímo na $(A|\mathbf{b})$ méně pracná.</p>
+
+<div class="quiz">
+<p class="q">Čemu je rovno $(A^{-1}B)^{-1}$ pro regulární $A, B$?</p>
+<ol class="opts">
+<li>$AB^{-1}$</li>
+<li data-ok>$B^{-1}A$</li>
+<li>$A^{-1}B^{-1}$</li>
+<li>$BA^{-1}$</li>
+</ol>
+<p class="explain">$(A^{-1}B)^{-1} = B^{-1}(A^{-1})^{-1} = B^{-1}A$.</p>
+</div>
+<div class="quiz">
+<p class="q">Matice $A \in \R^{3,3}$ má dva stejné řádky. Pak…</p>
+<ol class="opts">
+<li>$A$ může být regulární</li>
+<li data-ok>$A$ je singulární</li>
+<li>$A^{-1}$ má také dva stejné řádky</li>
+</ol>
+<p class="explain">Řádky jsou lineárně závislé, takže $\rank A &lt; 3$.</p>
+</div>
+<div class="quiz">
+<p class="q">Platí pro regulární $A$, $B$, že z $AX = AB$ plyne $X = B$?</p>
+<ol class="opts">
+<li data-ok>Ano — vynásobíme zleva $A^{-1}$</li>
+<li>Ne, součin matic není komutativní</li>
+</ol>
+<p class="explain">$A^{-1}AX = A^{-1}AB \Rightarrow X = B$. Pro singulární $A$ by to obecně neplatilo.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Spočtěte inverzi $\begin{pmatrix}3&5\\1&2\end{pmatrix}$.</p>
+<details><summary>Řešení</summary><p>$ad - bc = 6 - 5 = 1$, takže $A^{-1} = \begin{pmatrix}2&-5\\-1&3\end{pmatrix}$.</p></details>
+<p><strong>2.</strong> Spočtěte inverzi matice $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ nad $\mathbb{Z}_5$.</p>
+<details><summary>Řešení</summary>
+<p>$ad - bc = 4 - 6 = -2 = 3$, $3^{-1} = 2$ v $\mathbb{Z}_5$. $A^{-1} = 2\begin{pmatrix}4&-2\\-3&1\end{pmatrix} = 2\begin{pmatrix}4&3\\2&1\end{pmatrix} = \begin{pmatrix}3&1\\4&2\end{pmatrix}$. Zkouška: $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}3&1\\4&2\end{pmatrix} = \begin{pmatrix}11&5\\25&11\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$. ✓</p>
+<p><a class="try" href="../tools.html?op=inverse&A=1 2;3 4&field=zp&p=5">Ověřit v kalkulačce</a></p>
+</details>
+<p><strong>3.</strong> Dokažte, že je-li $A^2 = \Theta$, pak $I - A$ je regulární a $(I - A)^{-1} = I + A$.</p>
+<details><summary>Řešení</summary><p>$(I - A)(I + A) = I + A - A - A^2 = I$.</p></details>
+</main>
+</body>
+</html>

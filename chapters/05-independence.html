@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lineární nezávislost, báze, dimenze — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="05-independence">
+<main class="content">
+<h1>Lineární nezávislost, báze, dimenze</h1>
+<p class="lead">Báze je minimální množina vektorů, ze které lze „poskládat“ celý prostor — a každý vektor právě jedním způsobem. Počet jejích prvků, dimenze, je nejdůležitější číselná charakteristika prostoru.</p>
+
+<h2 id="nezavislost">Lineární nezávislost</h2>
+<div class="box def"><span class="label">Definice <span class="name">· lineární (ne)závislost</span></span>
+<p>Vektory $\mathbf{x}_1, \dots, \mathbf{x}_k \in V$ jsou <strong>lineárně nezávislé</strong> (LN), pokud jediná jejich lineární kombinace rovná nulovému vektoru je triviální:
+$$a_1\mathbf{x}_1 + \cdots + a_k\mathbf{x}_k = \mathbf{o} \implies a_1 = \cdots = a_k = 0.$$
+V opačném případě jsou <strong>lineárně závislé</strong> (LZ) — existuje netriviální kombinace dávající $\mathbf{o}$.</p>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· ekvivalentní popis závislosti</span></span>
+<p>Vektory $\mathbf{x}_1,\dots,\mathbf{x}_k$ ($k \geq 2$) jsou lineárně závislé právě tehdy, když <strong>některý z nich je lineární kombinací ostatních</strong>.</p>
+</div>
+<div class="box note"><span class="label">Užitečná fakta</span>
+<ul>
+<li>Soubor obsahující $\mathbf{o}$ je vždy LZ ($1\cdot\mathbf{o} = \mathbf{o}$).</li>
+<li>Jeden vektor $\mathbf{x}$ je LN $\iff \mathbf{x} \neq \mathbf{o}$. Dva vektory jsou LZ $\iff$ jeden je násobkem druhého.</li>
+<li>Podsoubor LN souboru je LN; nadsoubor LZ souboru je LZ.</li>
+<li>Soubor s opakujícím se vektorem je LZ.</li>
+</ul>
+</div>
+
+<h3>Jak testovat nezávislost v $\T^n$</h3>
+<p>Rovnost $a_1\mathbf{x}_1 + \cdots + a_k\mathbf{x}_k = \mathbf{o}$ je homogenní soustava s maticí $A = (\mathbf{x}_1 \mid \cdots \mid \mathbf{x}_k)$ (vektory ve sloupcích). Vektory jsou LN $\iff$ soustava má jen triviální řešení $\iff$ po GEM je pivot v <strong>každém</strong> sloupci $\iff \rank A = k$.</p>
+<p>Ekvivalentně můžeme vektory napsat do <strong>řádků</strong> a upravit na odstupňovaný tvar: jsou LN, právě když nevznikne nulový řádek.</p>
+<div class="box ex"><span class="label">Příklad</span>
+<p>Jsou $(1,2,1)^T, (2,1,0)^T, (1,-4,-3)^T$ lineárně nezávislé v $\R^3$?</p>
+$$\begin{pmatrix}1&2&1\\2&1&-4\\1&0&-3\end{pmatrix}\sim\begin{pmatrix}1&2&1\\0&-3&-6\\0&-2&-4\end{pmatrix}\sim\begin{pmatrix}1&2&1\\0&-3&-6\\0&0&0\end{pmatrix}$$
+<p>Třetí sloupec nemá pivot, vektory jsou <strong>lineárně závislé</strong>. Z redukovaného tvaru najdeme vztah: $3\mathbf{x}_1 - 2\mathbf{x}_2 + \mathbf{x}_3 = \mathbf{o}$, tj. $\mathbf{x}_3 = -3\mathbf{x}_1 + 2\mathbf{x}_2$.</p>
+<p><a class="try" href="../tools.html?op=kernel&A=1 2 1;2 1 -4;1 0 -3">Najít vztah v kalkulačce (jádro)</a></p>
+</div>
+<div class="box note"><span class="label">Rychlé pravidlo</span>
+<p>V $\T^n$ je každý soubor více než $n$ vektorů lineárně závislý (homogenní soustava s více neznámými než rovnicemi má netriviální řešení).</p>
+</div>
+
+<h2 id="baze">Báze</h2>
+<div class="box def"><span class="label">Definice <span class="name">· báze</span></span>
+<p>Soubor $B = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ vektorů z $V$ je <strong>báze</strong> prostoru $V$, pokud</p>
+<ol>
+<li>je lineárně nezávislý, a</li>
+<li>generuje $V$: $\langle \mathbf{b}_1, \dots, \mathbf{b}_n\rangle = V$.</li>
+</ol>
+</div>
+<div class="box ex"><span class="label">Příklady</span>
+<ul>
+<li><strong>Standardní báze</strong> $\T^n$: $\mathbf{e}_1 = (1,0,\dots,0)^T, \dots, \mathbf{e}_n = (0,\dots,0,1)^T$.</li>
+<li>$(1, x, x^2, \dots, x^n)$ je báze $\T_n[x]$.</li>
+<li>Matice $E_{ij}$ (jednička na pozici $(i,j)$, jinde nuly) tvoří bázi $\T^{m,n}$.</li>
+<li>Prázdný soubor je báze prostoru $\{\mathbf{o}\}$.</li>
+</ul>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· jednoznačnost vyjádření</span></span>
+<p>$B$ je báze $V$ $\iff$ každý vektor $\mathbf{x} \in V$ lze vyjádřit jako lineární kombinaci vektorů $B$, a to <strong>právě jedním způsobem</strong>.</p>
+</div>
+<div class="box def"><span class="label">Definice <span class="name">· souřadnice</span></span>
+<p>Je-li $B = (\mathbf{b}_1,\dots,\mathbf{b}_n)$ báze a $\mathbf{x} = a_1\mathbf{b}_1 + \cdots + a_n\mathbf{b}_n$, nazýváme $(\mathbf{x})_B = (a_1, \dots, a_n)^T \in \T^n$ <strong>souřadnicemi</strong> vektoru $\mathbf{x}$ vzhledem k bázi $B$. Záleží na pořadí vektorů v bázi — proto báze chápeme jako uspořádané soubory.</p>
+</div>
+<div class="box ex"><span class="label">Příklad <span class="name">· souřadnice</span></span>
+<p>Souřadnice $\mathbf{x} = (3, 1)^T$ vzhledem k bázi $B = \big((1,1)^T, (1,-1)^T\big)$ prostoru $\R^2$: řešíme $a(1,1)^T + b(1,-1)^T = (3,1)^T$, tj. $a + b = 3$, $a - b = 1$, odkud $a = 2$, $b = 1$. Tedy $(\mathbf{x})_B = (2, 1)^T$.</p>
+<p>Souřadnice polynomu $p = 3 - x + 2x^2$ vzhledem k bázi $(1, x, x^2)$ jsou $(3, -1, 2)^T$.</p>
+</div>
+
+<h2 id="dimenze">Dimenze</h2>
+<div class="box thm"><span class="label">Věta <span class="name">· Steinitzova věta o výměně</span></span>
+<p>Nechť $(\mathbf{x}_1, \dots, \mathbf{x}_k)$ je lineárně nezávislý soubor v $V$ a $\langle \mathbf{y}_1, \dots, \mathbf{y}_m\rangle = V$. Pak $k \leq m$ a vhodným přečíslováním $\mathbf{y}$-ů platí
+$$\langle \mathbf{x}_1, \dots, \mathbf{x}_k, \mathbf{y}_{k+1}, \dots, \mathbf{y}_m\rangle = V.$$
+(LN vektory lze „vyměnit“ za stejný počet generátorů.)</p>
+</div>
+<div class="box thm"><span class="label">Důsledek</span>
+<p>Všechny báze konečně generovaného prostoru $V$ mají stejný počet prvků.</p>
+</div>
+<div class="box def"><span class="label">Definice <span class="name">· dimenze</span></span>
+<p><strong>Dimenze</strong> $\dim V$ je počet prvků libovolné báze $V$. Klademe $\dim\{\mathbf{o}\} = 0$. Není-li $V$ konečně generovaný (např. $\T[x]$), píšeme $\dim V = \infty$.</p>
+</div>
+<p>Např. $\dim \T^n = n$, $\ \dim \T^{m,n} = mn$, $\ \dim \T_n[x] = n + 1$.</p>
+
+<div class="box thm"><span class="label">Věta <span class="name">· důsledky pro $\dim V = n$</span></span>
+<ul>
+<li>Každý LN soubor má nejvýše $n$ prvků; každý generující soubor má alespoň $n$ prvků.</li>
+<li>Soubor <strong>přesně $n$</strong> vektorů je báze $\iff$ je LN $\iff$ generuje $V$. (Stačí ověřit jednu podmínku!)</li>
+<li>Každý LN soubor lze <strong>doplnit</strong> na bázi; z každého konečného generujícího souboru lze <strong>vybrat</strong> bázi.</li>
+<li>Je-li $W \subset\subset V$, pak $\dim W \leq \dim V$, a rovnost nastane jen pro $W = V$.</li>
+</ul>
+</div>
+<div class="box thm"><span class="label">Věta <span class="name">· o dimenzi součtu a průniku</span></span>
+<p>Pro podprostory $U, W$ konečněrozměrného prostoru platí
+$$\dim(U + W) + \dim(U \cap W) = \dim U + \dim W.$$</p>
+</div>
+
+<h3>Jak najít bázi lineárního obalu v $\T^n$</h3>
+<p>Napište vektory do <strong>řádků</strong> matice a upravte GEM na odstupňovaný tvar. Nenulové řádky tvoří bázi lineárního obalu (řádkové úpravy obal nemění). Chceme-li bázi vybranou z původních vektorů, napíšeme je do <strong>sloupců</strong>: původní vektory ve sloupcích s pivoty tvoří bázi.</p>
+<div class="box ex"><span class="label">Příklad</span>
+<p>Báze a dimenze $W = \langle (1,2,0,1)^T, (2,4,1,1)^T, (0,0,1,-1)^T\rangle$:</p>
+$$\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&0&1&-1\end{pmatrix}\sim\begin{pmatrix}1&2&0&1\\0&0&1&-1\\0&0&1&-1\end{pmatrix}\sim\begin{pmatrix}1&2&0&1\\0&0&1&-1\\0&0&0&0\end{pmatrix}$$
+<p>$\dim W = 2$, bází je například $\big((1,2,0,1)^T, (0,0,1,-1)^T\big)$.</p>
+</div>
+
+<div class="quiz">
+<p class="q">Čtyři vektory v $\R^3$ jsou…</p>
+<ol class="opts">
+<li>vždy lineárně nezávislé</li>
+<li data-ok>vždy lineárně závislé</li>
+<li>závislé jen tehdy, když je mezi nimi nulový vektor</li>
+</ol>
+<p class="explain">$\dim\R^3 = 3$, takže každý LN soubor má nejvýše 3 vektory.</p>
+</div>
+<div class="quiz">
+<p class="q">Tři lineárně nezávislé vektory v $\R^3$…</p>
+<ol class="opts">
+<li data-ok>tvoří bázi $\R^3$</li>
+<li>nemusí generovat $\R^3$</li>
+<li>generují rovinu</li>
+</ol>
+<p class="explain">Soubor $n = \dim V$ lineárně nezávislých vektorů je automaticky báze.</p>
+</div>
+<div class="quiz">
+<p class="q">Jaká je dimenze prostoru všech symetrických matic $3\times 3$?</p>
+<ol class="opts">
+<li>3</li>
+<li data-ok>6</li>
+<li>9</li>
+<li>4</li>
+</ol>
+<p class="explain">Symetrická matice je určena prvky na diagonále a nad ní: $3 + 2 + 1 = 6$ volných prvků.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Pro která $a \in \R$ jsou vektory $(1,1,1)^T, (1,2,3)^T, (1,4,a)^T$ lineárně nezávislé?</p>
+<details><summary>Řešení</summary>
+<p>$\begin{pmatrix}1&1&1\\1&2&4\\1&3&a\end{pmatrix}\sim\begin{pmatrix}1&1&1\\0&1&3\\0&2&a-1\end{pmatrix}\sim\begin{pmatrix}1&1&1\\0&1&3\\0&0&a-7\end{pmatrix}$. LN právě pro $a \neq 7$.</p>
+</details>
+<p><strong>2.</strong> Doplňte $\big((1,1,0)^T, (0,1,1)^T\big)$ na bázi $\R^3$.</p>
+<details><summary>Řešení</summary><p>Například přidáním $\mathbf{e}_3 = (0,0,1)^T$. Ověření: matice s vektory v řádcích $\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}$ je v odstupňovaném tvaru bez nulového řádku, takže soubor je LN, a 3 LN vektory v $\R^3$ tvoří bázi.</p></details>
+<p><strong>3.</strong> Určete $\dim\{\mathbf{x} \in \R^4 : x_1 + x_2 + x_3 + x_4 = 0\}$ a najděte bázi.</p>
+<details><summary>Řešení</summary><p>Jedna rovnice, 4 neznámé, 3 volné proměnné, $\dim = 3$. Báze: $(-1,1,0,0)^T, (-1,0,1,0)^T, (-1,0,0,1)^T$.</p></details>
+</main>
+</body>
+</html>

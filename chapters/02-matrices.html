@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matice a operace s nimi — LA1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='21' font-size='12' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'>LA1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../js/common.js"></script>
+<script defer src="../js/viz.js"></script>
+</head>
+<body data-root="../" data-chapter="02-matrices">
+<main class="content">
+<h1>Matice a operace s nimi</h1>
+<p class="lead">Matice je tabulka čísel. Zavedeme sčítání, násobení skalárem a hlavně součin matic, který odpovídá skládání lineárních zobrazení — a proto není komutativní.</p>
+
+<h2 id="pojmy">Základní pojmy</h2>
+<div class="box def"><span class="label">Definice <span class="name">· matice</span></span>
+<p>Maticí typu $m \times n$ nad tělesem $\T$ rozumíme obdélníkové schéma $A = (a_{ij})$ prvků $a_{ij} \in \T$ s $m$ řádky a $n$ sloupci. Množinu všech takových matic značíme $\T^{m,n}$ (také $\T^{m\times n}$). Prvek $a_{ij}$ leží v $i$-tém řádku a $j$-tém sloupci; píšeme také $A_{ij}$.</p>
+</div>
+<ul>
+<li><strong>Čtvercová</strong> matice: $m = n$. Prvky $a_{11}, a_{22}, \dots, a_{nn}$ tvoří <strong>(hlavní) diagonálu</strong>.</li>
+<li><strong>Nulová</strong> matice $\Theta$ (také $O$): všechny prvky nulové.</li>
+<li><strong>Jednotková</strong> matice $I_n$ (také $E$): jedničky na diagonále, jinde nuly; $(I)_{ij} = \delta_{ij}$ (Kroneckerovo delta).</li>
+<li><strong>Diagonální</strong>: mimo diagonálu nuly. <strong>Horní trojúhelníková</strong>: pod diagonálou nuly, tj. $a_{ij} = 0$ pro $i &gt; j$.</li>
+<li>Vektory z $\T^n$ ztotožňujeme se <strong>sloupcovými</strong> maticemi typu $n \times 1$.</li>
+</ul>
+
+<h2 id="scitani">Sčítání a násobení skalárem</h2>
+<p>Pro $A, B \in \T^{m,n}$ a $c \in \T$ definujeme po složkách $(A + B)_{ij} = a_{ij} + b_{ij}$ a $(cA)_{ij} = c\,a_{ij}$. Sčítat lze jen matice <strong>stejného typu</strong>. Tyto operace se chovají „jak čekáme“: sčítání je komutativní a asociativní, $\Theta$ je neutrální prvek, $c(A+B) = cA + cB$ atd. (Uvidíme, že $\T^{m,n}$ je vektorový prostor.)</p>
+
+<h2 id="soucin">Součin matic</h2>
+<div class="box def"><span class="label">Definice <span class="name">· součin matic</span></span>
+<p>Pro $A \in \T^{m,n}$ a $B \in \T^{n,p}$ je $AB \in \T^{m,p}$ matice s prvky
+$$(AB)_{ij} = \sum_{k=1}^{n} a_{ik}\,b_{kj} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj}.$$
+Prvek na pozici $(i,j)$ je „$i$-tý řádek $A$ krát $j$-tý sloupec $B$“. Součin je definován, jen když <strong>počet sloupců $A$ = počet řádků $B$</strong>.</p>
+</div>
+<div class="box ex"><span class="label">Příklad</span>
+$$\begin{pmatrix}1&2&0\\-1&3&1\end{pmatrix}\begin{pmatrix}2&1\\0&-1\\4&2\end{pmatrix} = \begin{pmatrix}1\cdot2+2\cdot0+0\cdot4 & 1\cdot1+2\cdot(-1)+0\cdot2\\ -1\cdot2+3\cdot0+1\cdot4 & -1\cdot1+3\cdot(-1)+1\cdot2\end{pmatrix} = \begin{pmatrix}2&-1\\2&-2\end{pmatrix}$$
+<p><a class="try" href="../tools.html?op=product&A=1 2 0;-1 3 1&B=2 1;0 -1;4 2">Vyzkoušet v kalkulačce</a></p>
+</div>
+
+<h3>Tři pohledy na součin</h3>
+<ul>
+<li><strong>Po prvcích:</strong> skalární součiny řádků $A$ se sloupci $B$.</li>
+<li><strong>Po sloupcích:</strong> $j$-tý sloupec $AB$ je $A\,\mathbf{b}_j$. Navíc $A\mathbf{x} = x_1\mathbf{a}_1 + \cdots + x_n\mathbf{a}_n$ je <strong>lineární kombinace sloupců</strong> $A$ s koeficienty $x_i$.</li>
+<li><strong>Po řádcích:</strong> $i$-tý řádek $AB$ je lineární kombinace řádků $B$ s koeficienty z $i$-tého řádku $A$.</li>
+</ul>
+<p>Díky druhému pohledu: soustava $A\mathbf{x} = \mathbf{b}$ je řešitelná právě tehdy, když $\mathbf{b}$ je lineární kombinací sloupců matice $A$.</p>
+
+<div class="box thm"><span class="label">Věta <span class="name">· vlastnosti součinu</span></span>
+<p>Pro matice vhodných typů a $c \in \T$ platí:</p>
+<ul>
+<li>asociativita: $(AB)C = A(BC)$,</li>
+<li>distributivita: $A(B + C) = AB + AC$, $\ (A+B)C = AC + BC$,</li>
+<li>$c(AB) = (cA)B = A(cB)$,</li>
+<li>$I_m A = A = A I_n$ pro $A \in \T^{m,n}$.</li>
+</ul>
+</div>
+<div class="box warn"><span class="label">Pozor · součin matic NENÍ komutativní</span>
+<p>Obecně $AB \neq BA$ (často jeden ze součinů ani není definován). Například
+$$\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&0\\1&0\end{pmatrix} = \begin{pmatrix}1&0\\0&0\end{pmatrix}, \qquad \begin{pmatrix}0&0\\1&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix} = \begin{pmatrix}0&0\\0&1\end{pmatrix}.$$
+Navíc z $AB = \Theta$ <strong>neplyne</strong> $A = \Theta$ nebo $B = \Theta$: $\begin{pmatrix}0&1\\0&0\end{pmatrix}^2 = \Theta$. A z $AB = AC$ obecně neplyne $B = C$.</p>
+</div>
+
+<h2 id="transpozice">Transpozice</h2>
+<div class="box def"><span class="label">Definice <span class="name">· transponovaná matice</span></span>
+<p>Pro $A \in \T^{m,n}$ je $A^T \in \T^{n,m}$ dána $(A^T)_{ij} = a_{ji}$ — řádky se stanou sloupci. Matice je <strong>symetrická</strong>, pokud $A^T = A$.</p>
+</div>
+<div class="box thm"><span class="label">Věta</span>
+<p>$(A^T)^T = A$, $\ (A + B)^T = A^T + B^T$, $\ (cA)^T = cA^T$ a
+$$(AB)^T = B^T A^T \quad \text{(pořadí se obrací!)}.$$</p>
+</div>
+<details><summary>Důkaz $(AB)^T = B^TA^T$</summary>
+<p>$\big((AB)^T\big)_{ij} = (AB)_{ji} = \sum_k a_{jk} b_{ki} = \sum_k (B^T)_{ik} (A^T)_{kj} = (B^TA^T)_{ij}$.</p>
+</details>
+
+<h2 id="elementarni">Elementární matice</h2>
+<p>Každou elementární řádkovou úpravu lze provést vynásobením matice <strong>zleva</strong> vhodnou čtvercovou maticí. Tu získáme tak, že stejnou úpravu provedeme na jednotkové matici $I$.</p>
+<div class="box ex"><span class="label">Příklad</span>
+<p>Úprava $R_2 \to R_2 - 3R_1$ u matic se 3 řádky odpovídá matici
+$$E = \begin{pmatrix}1&0&0\\-3&1&0\\0&0&1\end{pmatrix},\qquad E\begin{pmatrix}1&2\\3&4\\5&6\end{pmatrix} = \begin{pmatrix}1&2\\0&-2\\5&6\end{pmatrix}.$$</p>
+</div>
+<div class="box thm"><span class="label">Důsledek</span>
+<p>Je-li $A \sim B$, pak existuje matice $P$ (součin elementárních matic, a tedy regulární), že $B = PA$. GEM tak můžeme chápat jako násobení zleva elementárními maticemi: $E_k \cdots E_2 E_1 A = B$.</p>
+</div>
+
+<div class="quiz">
+<p class="q">Matice $A$ je typu $2\times 3$ a $B$ je typu $3 \times 4$. Který výraz je definován?</p>
+<ol class="opts">
+<li>$BA$</li>
+<li data-ok>$A B$, výsledek je typu $2\times 4$</li>
+<li>$A + B$</li>
+<li>$AB$, výsledek je typu $3 \times 3$</li>
+</ol>
+<p class="explain">$(2\times 3)\cdot(3\times 4) \to 2\times 4$. U $BA$ by se musel počet sloupců $B$ (4) rovnat počtu řádků $A$ (2).</p>
+</div>
+<div class="quiz">
+<p class="q">Čemu je rovno $(ABC)^T$?</p>
+<ol class="opts">
+<li>$A^TB^TC^T$</li>
+<li data-ok>$C^TB^TA^T$</li>
+<li>$B^TA^TC^T$</li>
+</ol>
+<p class="explain">$(ABC)^T = ((AB)C)^T = C^T(AB)^T = C^TB^TA^T$.</p>
+</div>
+<div class="quiz">
+<p class="q">Platí pro všechny čtvercové matice $(A+B)^2 = A^2 + 2AB + B^2$?</p>
+<ol class="opts">
+<li>Ano</li>
+<li data-ok>Ne, jen když $AB = BA$</li>
+</ol>
+<p class="explain">$(A+B)^2 = A^2 + AB + BA + B^2$, a to se rovná $A^2 + 2AB + B^2$ právě když $AB = BA$.</p>
+</div>
+
+<h2 id="cviceni">Cvičení</h2>
+<p><strong>1.</strong> Spočtěte $AB$ i $BA$ pro $A = \begin{pmatrix}1&2\\3&4\end{pmatrix}$, $B = \begin{pmatrix}0&1\\1&0\end{pmatrix}$. Co dělá násobení maticí $B$ zleva a zprava?</p>
+<details><summary>Řešení</summary>
+<p>$AB = \begin{pmatrix}2&1\\4&3\end{pmatrix}$ (prohodí <em>sloupce</em>), $BA = \begin{pmatrix}3&4\\1&2\end{pmatrix}$ (prohodí <em>řádky</em>). $B$ je elementární matice prohození.</p>
+</details>
+<p><strong>2.</strong> Ukažte, že pro libovolnou matici $A$ je $A^TA$ symetrická.</p>
+<details><summary>Řešení</summary><p>$(A^TA)^T = A^T (A^T)^T = A^TA$.</p></details>
+<p><strong>3.</strong> Najděte všechny matice $X \in \R^{2,2}$, které komutují s $A = \begin{pmatrix}1&1\\0&1\end{pmatrix}$, tj. $AX = XA$.</p>
+<details><summary>Řešení</summary>
+<p>Pro $X = \begin{pmatrix}a&b\\c&d\end{pmatrix}$: $AX = \begin{pmatrix}a+c&b+d\\c&d\end{pmatrix}$, $XA = \begin{pmatrix}a&a+b\\c&c+d\end{pmatrix}$. Porovnáním $c = 0$ a $a = d$. Tedy $X = \begin{pmatrix}a&b\\0&a\end{pmatrix}$, $a, b \in \R$.</p>
+</details>
+</main>
+</body>
+</html>
